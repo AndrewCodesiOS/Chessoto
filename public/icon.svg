@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" shape-rendering="crispEdges">
+  <!-- Outer dark walnut border -->
+  <rect x="0" y="0" width="512" height="512" fill="#2c180b" />
+  <!-- Warm walnut bevel frame -->
+  <rect x="10" y="10" width="492" height="492" fill="#6b4122" />
+  <rect x="10" y="10" width="492" height="8" fill="#8b5933" />
+  <rect x="10" y="10" width="8" height="492" fill="#8b5933" />
+  <rect x="10" y="494" width="492" height="8" fill="#462813" />
+  <rect x="494" y="10" width="8" height="492" fill="#462813" />
+  <!-- Brass corner pins -->
+  <rect x="18" y="18" width="8" height="8" fill="#e6b95c" />
+  <rect x="486" y="18" width="8" height="8" fill="#e6b95c" />
+  <rect x="18" y="486" width="8" height="8" fill="#e6b95c" />
+  <rect x="486" y="486" width="8" height="8" fill="#e6b95c" />
+  <!-- Inner dark inset border around the 8x8 board (448x448 = 8 * 56px) -->
+  <rect x="26" y="26" width="460" height="460" fill="#1b1008" />
+  <!-- Cream board base -->
+  <rect x="32" y="32" width="448" height="448" fill="#efe2c4" />
+  <!-- Dark green squares (classic 8x8 chessboard, a8 light / h8 dark / a1 dark / h1 light) -->
+  <g fill="#4f7a53">
+    <!-- Row 0 (rank 8) -->
+    <rect x="88" y="32" width="56" height="56" />
+    <rect x="200" y="32" width="56" height="56" />
+    <rect x="312" y="32" width="56" height="56" />
+    <rect x="424" y="32" width="56" height="56" />
+    <!-- Row 1 (rank 7) -->
+    <rect x="32" y="88" width="56" height="56" />
+    <rect x="144" y="88" width="56" height="56" />
+    <rect x="256" y="88" width="56" height="56" />
+    <rect x="368" y="88" width="56" height="56" />
+    <!-- Row 2 (rank 6) -->
+    <rect x="88" y="144" width="56" height="56" />
+    <rect x="200" y="144" width="56" height="56" />
+    <rect x="312" y="144" width="56" height="56" />
+    <rect x="424" y="144" width="56" height="56" />
+    <!-- Row 3 (rank 5) -->
+    <rect x="32" y="200" width="56" height="56" />
+    <rect x="144" y="200" width="56" height="56" />
+    <rect x="256" y="200" width="56" height="56" />
+    <rect x="368" y="200" width="56" height="56" />
+    <!-- Row 4 (rank 4) -->
+    <rect x="88" y="256" width="56" height="56" />
+    <rect x="200" y="256" width="56" height="56" />
+    <rect x="312" y="256" width="56" height="56" />
+    <rect x="424" y="256" width="56" height="56" />
+    <!-- Row 5 (rank 3) -->
+    <rect x="32" y="312" width="56" height="56" />
+    <rect x="144" y="312" width="56" height="56" />
+    <rect x="256" y="312" width="56" height="56" />
+    <rect x="368" y="312" width="56" height="56" />
+    <!-- Row 6 (rank 2) -->
+    <rect x="88" y="368" width="56" height="56" />
+    <rect x="200" y="368" width="56" height="56" />
+    <rect x="312" y="368" width="56" height="56" />
+    <rect x="424" y="368" width="56" height="56" />
+    <!-- Row 7 (rank 1) -->
+    <rect x="32" y="424" width="56" height="56" />
+    <rect x="144" y="424" width="56" height="56" />
+    <rect x="256" y="424" width="56" height="56" />
+    <rect x="368" y="424" width="56" height="56" />
+  </g>
+</svg>

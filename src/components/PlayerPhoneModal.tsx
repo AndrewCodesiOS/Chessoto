@@ -7,6 +7,7 @@ import { isSnowSeason, TIME_LABELS, WEATHER_LABELS } from '../game/weather';
 import { TOTAL_OPENING_PAGES } from '../game/openingsData';
 import { TOTAL_PUZZLES } from '../game/puzzlesData';
 import { TownMapView } from './TownMapView';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type PhoneTab = 'profile' | 'leaderboard' | 'map' | 'bag' | 'system';
 
@@ -504,6 +505,7 @@ export const PlayerPhoneModal: React.FC<PlayerPhoneModalProps> = ({
                   >
                     TITLE SCREEN
                   </button>
+                  <PWAInstallButton variant="options" />
                 </div>
               </div>
 

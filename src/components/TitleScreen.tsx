@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { DifficultyBandId, Gender, SaveState } from '../game/types';
 import { DIFFICULTY_BANDS, GAME_TITLE } from '../game/rating';
 import { ChessotoPlayerPortrait } from './ChessotoArt';
+import { PWAInstallButton } from './PWAInstallButton';
 import { sound } from '../game/audio';
 
 interface TitleScreenProps {
@@ -307,6 +308,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 </span>
                 <span className="text-[11px] sm:text-xs font-bold text-[#3b2414]">10TH BIRTHDAY</span>
               </button>
+
+              <PWAInstallButton variant="title" />
             </div>
 
             <div className="pt-1.5 border-t-2 border-[#c9a66b] text-center text-[11px] sm:text-xs text-[#5e4126] leading-snug">
