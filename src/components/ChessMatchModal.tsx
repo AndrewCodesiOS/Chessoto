@@ -763,7 +763,9 @@ export const ChessMatchModal: React.FC<ChessMatchModalProps> = ({
                         const isLegal = legalTargets.has(sq);
                         const isCapture = legalTargets.get(sq) === true;
                         const isHintSq =
-                          coachHint !== null && (coachHint.from === sq || coachHint.to === sq);
+                          Boolean(opponent.isCoach) &&
+                          coachHint !== null &&
+                          (coachHint.from === sq || coachHint.to === sq);
                         const isCheckedKing =
                           boardChess.inCheck() &&
                           piece?.type === 'k' &&
@@ -938,7 +940,7 @@ export const ChessMatchModal: React.FC<ChessMatchModalProps> = ({
                   </p>
                 )}
 
-                {phase === 'playing' && (
+                {phase === 'playing' && opponent.isCoach && (
                   <div className="pt-1 border-t border-[#d8c196] flex items-center justify-between gap-2">
                     <button
                       type="button"
@@ -960,7 +962,7 @@ export const ChessMatchModal: React.FC<ChessMatchModalProps> = ({
                   </div>
                 )}
 
-                {coachHint && phase === 'playing' && (
+                {coachHint && phase === 'playing' && opponent.isCoach && (
                   <div className="p-1.5 bg-[#e3f5f2] border-2 border-[#2b8a7e] text-[11px] sm:text-xs text-[#15453f] leading-tight">
                     <div className="font-display text-[9px] text-[#17695e] mb-0.5">
                       COACH TIP · {coachHint.concept}
