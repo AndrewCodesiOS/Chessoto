@@ -1394,13 +1394,13 @@ export default function App() {
   const isAtLastDialogueLine = dialogue ? dialogue.lineIndex >= dialogue.lines.length - 1 : false;
 
   return (
-    <div className="h-dvh w-screen bg-[#10151f] overflow-hidden flex items-center justify-center p-1 select-none">
-      {/* Ultra-Compact Landscape GBA Handheld Shell (Left Grip · Full-Height Screen · Right Grip) */}
-      <div className="w-full max-w-[1140px] h-full max-h-[680px] gb-shell rounded-2xl p-1.5 sm:p-2 flex flex-col sm:grid sm:grid-cols-[88px_1fr_88px] gap-1.5 sm:gap-2 items-stretch overflow-hidden">
-        {/* LEFT GRIP (Desktop/Landscape): Cross D-Pad + SELECT */}
-        <div className="hidden sm:flex flex-col items-center justify-center gap-3 px-0.5">
+    <div className="h-dvh w-screen bg-[#10151f] overflow-hidden flex items-center justify-center pt-[max(0.25rem,env(safe-area-inset-top))] pb-[max(0.25rem,env(safe-area-inset-bottom))] pl-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] sm:p-2.5 select-none">
+      {/* Handheld Shell: Full-height 9:16 on Portrait Phones · Sleek Wide Rectangle on Landscape/Tablets/Desktop */}
+      <div className="w-full h-full sm:w-full sm:max-w-[min(1160px,calc((100dvh-20px)*2.05))] sm:h-[min(calc(100dvh-20px),55vw,620px)] gb-shell rounded-2xl p-1.5 sm:p-2.5 flex flex-col sm:grid sm:grid-cols-[124px_1fr_124px] md:grid-cols-[148px_1fr_148px] lg:grid-cols-[164px_1fr_164px] gap-1.5 sm:gap-2.5 items-stretch overflow-hidden">
+        {/* LEFT GRIP (Landscape/Tablet/Desktop): Large Tactile Cross D-Pad + SELECT */}
+        <div className="hidden sm:flex flex-col items-center justify-center gap-4 md:gap-5 px-1">
           <div
-            className="grid grid-cols-3 grid-rows-3 w-[80px] h-[80px] touch-none"
+            className="grid grid-cols-3 grid-rows-3 w-[106px] h-[106px] md:w-[126px] md:h-[126px] lg:w-[138px] lg:h-[138px] touch-none"
             role="group"
             aria-label="Directional Pad"
           >
@@ -1415,7 +1415,7 @@ export default function App() {
               onPointerUp={() => stopDpadHold('up')}
               onPointerLeave={() => stopDpadHold('up')}
               onPointerCancel={() => stopDpadHold('up')}
-              className="gb-dpad-btn rounded-t-md flex items-center justify-center text-[11px] font-display cursor-pointer touch-none"
+              className="gb-dpad-btn rounded-t-lg flex items-center justify-center text-sm md:text-base font-display cursor-pointer touch-none"
               aria-label="Walk Up"
             >
               ▲
@@ -1432,13 +1432,13 @@ export default function App() {
               onPointerUp={() => stopDpadHold('left')}
               onPointerLeave={() => stopDpadHold('left')}
               onPointerCancel={() => stopDpadHold('left')}
-              className="gb-dpad-btn rounded-l-md flex items-center justify-center text-[11px] font-display cursor-pointer touch-none"
+              className="gb-dpad-btn rounded-l-lg flex items-center justify-center text-sm md:text-base font-display cursor-pointer touch-none"
               aria-label="Walk Left"
             >
               ◀
             </button>
             <div className="bg-[#1f232c] border-y-2 border-[#101318] flex items-center justify-center">
-              <div className="w-3 h-3 rounded-full bg-[#15181f] border border-[#2c3342]" />
+              <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-[#15181f] border border-[#2c3342]" />
             </div>
             <button
               type="button"
@@ -1450,7 +1450,7 @@ export default function App() {
               onPointerUp={() => stopDpadHold('right')}
               onPointerLeave={() => stopDpadHold('right')}
               onPointerCancel={() => stopDpadHold('right')}
-              className="gb-dpad-btn rounded-r-md flex items-center justify-center text-[11px] font-display cursor-pointer touch-none"
+              className="gb-dpad-btn rounded-r-lg flex items-center justify-center text-sm md:text-base font-display cursor-pointer touch-none"
               aria-label="Walk Right"
             >
               ▶
@@ -1467,7 +1467,7 @@ export default function App() {
               onPointerUp={() => stopDpadHold('down')}
               onPointerLeave={() => stopDpadHold('down')}
               onPointerCancel={() => stopDpadHold('down')}
-              className="gb-dpad-btn rounded-b-md flex items-center justify-center text-[11px] font-display cursor-pointer touch-none"
+              className="gb-dpad-btn rounded-b-lg flex items-center justify-center text-sm md:text-base font-display cursor-pointer touch-none"
               aria-label="Walk Down"
             >
               ▼
@@ -1475,15 +1475,17 @@ export default function App() {
             <div />
           </div>
 
-          <div className="flex flex-col items-center gap-0.5 mt-1">
+          <div className="flex flex-col items-center gap-1 mt-1">
             <button
               type="button"
               onClick={handlePressSelect}
-              className="gb-meta-btn w-12 h-3.5 rounded-full cursor-pointer -rotate-12"
+              className="gb-meta-btn w-16 h-[18px] md:w-20 md:h-5 rounded-full cursor-pointer -rotate-12"
               aria-label="Select - Town Map"
             />
-            <span className="font-display text-[8px] tracking-wider text-[#c2d1eb]">SELECT</span>
-            <span className="text-[9px] text-[#8fa4c9] leading-none">MAP</span>
+            <span className="font-display text-[9px] md:text-[10px] tracking-wider text-[#c2d1eb] mt-0.5">
+              SELECT
+            </span>
+            <span className="text-[10px] text-[#8fa4c9] leading-none">MAP</span>
           </div>
         </div>
 
@@ -1795,11 +1797,11 @@ export default function App() {
           </div>
         </div>
 
-        {/* RIGHT GRIP (Desktop/Landscape): Diagonal B / A + START */}
-        <div className="hidden sm:flex flex-col items-center justify-center gap-3 px-0.5 touch-none">
+        {/* RIGHT GRIP (Landscape/Tablet/Desktop): Large Diagonal B / A + START */}
+        <div className="hidden sm:flex flex-col items-center justify-center gap-4 md:gap-5 px-1 touch-none">
           <div className="flex flex-col items-center gap-2">
-            <div className="flex items-center gap-1.5">
-              <div className="flex flex-col items-center mt-5">
+            <div className="flex items-center gap-2 md:gap-3">
+              <div className="flex flex-col items-center mt-7 md:mt-8">
                 <button
                   type="button"
                   data-active={activeBVisual}
@@ -1821,15 +1823,17 @@ export default function App() {
                     heldBRef.current = false;
                     setActiveBVisual(false);
                   }}
-                  className="gb-ab-btn w-9 h-9 rounded-full font-display text-sm flex items-center justify-center cursor-pointer touch-none"
+                  className="gb-ab-btn w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full font-display text-base md:text-lg flex items-center justify-center cursor-pointer touch-none"
                   aria-label="B Button - Back or Hold to Run"
                 >
                   B
                 </button>
-                <span className="mt-0.5 font-display text-[7px] text-[#b6c7e4]">RUN/B</span>
+                <span className="mt-1 font-display text-[9px] md:text-[10px] text-[#b6c7e4]">
+                  RUN/B
+                </span>
               </div>
 
-              <div className="flex flex-col items-center -mt-4">
+              <div className="flex flex-col items-center -mt-6 md:-mt-7">
                 <button
                   type="button"
                   data-active={activeAVisual}
@@ -1841,32 +1845,36 @@ export default function App() {
                   onPointerUp={() => setActiveAVisual(false)}
                   onPointerLeave={() => setActiveAVisual(false)}
                   onPointerCancel={() => setActiveAVisual(false)}
-                  className="gb-ab-btn w-9 h-9 rounded-full font-display text-sm flex items-center justify-center cursor-pointer touch-none"
+                  className="gb-ab-btn w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full font-display text-base md:text-lg flex items-center justify-center cursor-pointer touch-none"
                   aria-label="A Button - Talk or Confirm"
                 >
                   A
                 </button>
-                <span className="mt-0.5 font-display text-[7px] text-[#b6c7e4]">OK/A</span>
+                <span className="mt-1 font-display text-[9px] md:text-[10px] text-[#b6c7e4]">
+                  OK/A
+                </span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-0.5 mt-1">
+          <div className="flex flex-col items-center gap-1 mt-1">
             <button
               type="button"
               onClick={handlePressStart}
-              className="gb-meta-btn w-12 h-3.5 rounded-full cursor-pointer -rotate-12"
+              className="gb-meta-btn w-16 h-[18px] md:w-20 md:h-5 rounded-full cursor-pointer -rotate-12"
               aria-label="Start - Open Menu"
             />
-            <span className="font-display text-[8px] tracking-wider text-[#c2d1eb]">START</span>
-            <span className="text-[9px] text-[#8fa4c9] leading-none">MENU</span>
+            <span className="font-display text-[9px] md:text-[10px] tracking-wider text-[#c2d1eb] mt-0.5">
+              START
+            </span>
+            <span className="text-[10px] text-[#8fa4c9] leading-none">MENU</span>
           </div>
         </div>
 
         {/* 9:16 PORTRAIT HANDHELD CONTROLS DECK (< 640px) */}
-        <div className="sm:hidden shrink-0 grid grid-cols-[auto_1fr_auto] items-center gap-1.5 px-1.5 py-1">
+        <div className="sm:hidden shrink-0 grid grid-cols-[auto_1fr_auto] items-center gap-2 px-2 py-1.5">
           <div
-            className="grid grid-cols-3 grid-rows-3 w-[82px] h-[82px] touch-none"
+            className="grid grid-cols-3 grid-rows-3 w-[104px] h-[104px] touch-none"
             role="group"
             aria-label="Directional Pad"
           >
@@ -1881,7 +1889,7 @@ export default function App() {
               onPointerUp={() => stopDpadHold('up')}
               onPointerLeave={() => stopDpadHold('up')}
               onPointerCancel={() => stopDpadHold('up')}
-              className="gb-dpad-btn rounded-t flex items-center justify-center text-xs font-display touch-none"
+              className="gb-dpad-btn rounded-t-md flex items-center justify-center text-sm font-display touch-none"
               aria-label="Walk Up"
             >
               ▲
@@ -1897,13 +1905,13 @@ export default function App() {
               onPointerUp={() => stopDpadHold('left')}
               onPointerLeave={() => stopDpadHold('left')}
               onPointerCancel={() => stopDpadHold('left')}
-              className="gb-dpad-btn rounded-l flex items-center justify-center text-xs font-display touch-none"
+              className="gb-dpad-btn rounded-l-md flex items-center justify-center text-sm font-display touch-none"
               aria-label="Walk Left"
             >
               ◀
             </button>
             <div className="bg-[#1f232c] border-y-2 border-[#101318] flex items-center justify-center">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#15181f] border border-[#2c3342]" />
+              <div className="w-3.5 h-3.5 rounded-full bg-[#15181f] border border-[#2c3342]" />
             </div>
             <button
               type="button"
@@ -1915,7 +1923,7 @@ export default function App() {
               onPointerUp={() => stopDpadHold('right')}
               onPointerLeave={() => stopDpadHold('right')}
               onPointerCancel={() => stopDpadHold('right')}
-              className="gb-dpad-btn rounded-r flex items-center justify-center text-xs font-display touch-none"
+              className="gb-dpad-btn rounded-r-md flex items-center justify-center text-sm font-display touch-none"
               aria-label="Walk Right"
             >
               ▶
@@ -1931,7 +1939,7 @@ export default function App() {
               onPointerUp={() => stopDpadHold('down')}
               onPointerLeave={() => stopDpadHold('down')}
               onPointerCancel={() => stopDpadHold('down')}
-              className="gb-dpad-btn rounded-b flex items-center justify-center text-xs font-display touch-none"
+              className="gb-dpad-btn rounded-b-md flex items-center justify-center text-sm font-display touch-none"
               aria-label="Walk Down"
             >
               ▼
@@ -1939,31 +1947,31 @@ export default function App() {
             <div />
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-1.5">
-            <div className="flex items-center justify-center gap-2.5">
-              <div className="flex flex-col items-center gap-0.5">
+          <div className="flex flex-col items-center justify-center gap-2">
+            <div className="flex items-center justify-center gap-3">
+              <div className="flex flex-col items-center gap-1">
                 <button
                   type="button"
                   onClick={handlePressSelect}
-                  className="gb-meta-btn w-10 h-3.5 rounded-full -rotate-12"
+                  className="gb-meta-btn w-12 h-[18px] rounded-full -rotate-12"
                   aria-label="Select - Town Map"
                 />
-                <span className="font-display text-[7px] text-[#c2d1eb]">MAP</span>
+                <span className="font-display text-[8px] text-[#c2d1eb]">MAP</span>
               </div>
-              <div className="flex flex-col items-center gap-0.5">
+              <div className="flex flex-col items-center gap-1">
                 <button
                   type="button"
                   onClick={handlePressStart}
-                  className="gb-meta-btn w-10 h-3.5 rounded-full -rotate-12"
+                  className="gb-meta-btn w-12 h-[18px] rounded-full -rotate-12"
                   aria-label="Start - Open Menu"
                 />
-                <span className="font-display text-[7px] text-[#c2d1eb]">MENU</span>
+                <span className="font-display text-[8px] text-[#c2d1eb]">MENU</span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 touch-none">
-            <div className="flex flex-col items-center mt-4">
+          <div className="flex items-center gap-2.5 touch-none">
+            <div className="flex flex-col items-center mt-5">
               <button
                 type="button"
                 data-active={activeBVisual}
@@ -1985,14 +1993,14 @@ export default function App() {
                   heldBRef.current = false;
                   setActiveBVisual(false);
                 }}
-                className="gb-ab-btn w-10 h-10 rounded-full font-display text-sm touch-none"
+                className="gb-ab-btn w-12 h-12 rounded-full font-display text-base flex items-center justify-center touch-none"
                 aria-label="B Button"
               >
                 B
               </button>
-              <span className="font-display text-[7px] text-[#b6c7e4] mt-0.5">RUN</span>
+              <span className="font-display text-[8px] text-[#b6c7e4] mt-0.5">RUN</span>
             </div>
-            <div className="flex flex-col items-center -mt-3">
+            <div className="flex flex-col items-center -mt-4">
               <button
                 type="button"
                 data-active={activeAVisual}
@@ -2004,12 +2012,12 @@ export default function App() {
                 onPointerUp={() => setActiveAVisual(false)}
                 onPointerLeave={() => setActiveAVisual(false)}
                 onPointerCancel={() => setActiveAVisual(false)}
-                className="gb-ab-btn w-10 h-10 rounded-full font-display text-sm touch-none"
+                className="gb-ab-btn w-12 h-12 rounded-full font-display text-base flex items-center justify-center touch-none"
                 aria-label="A Button"
               >
                 A
               </button>
-              <span className="font-display text-[7px] text-[#b6c7e4] mt-0.5">OK</span>
+              <span className="font-display text-[8px] text-[#b6c7e4] mt-0.5">OK</span>
             </div>
           </div>
         </div>
