@@ -1,0 +1,1107 @@
+MASTER GAME DESIGN DOCUMENT
+Open-World Chess RPG
+Working project title: Untitled Document version: 0.3 — Project Handover Edition Document date: 30 December 2026 Status: Active concept development / Pre-production Purpose: Transfer the complete current game concept, design direction, mechanics, requirements, and outstanding decisions to another AI or development collaborator.
+ 
+⸻
+ 
+1. PROJECT OVERVIEW
+1.1 Core concept
+The project is an open-world, Pokémon-inspired role-playing adventure in which chess is the central competitive mechanic.
+The player explores a colourful world, visits towns, meets characters, discovers secrets, collects items, develops their chess Rating, joins local chess clubs, earns badges, and eventually competes in a regional chess championship.
+The game combines two equally important experiences:
+	•	Adventure and exploration: Approximately 50% of the experience.
+	•	Chess and competition: Approximately 50% of the experience.
+Chess is deeply integrated into the world’s culture, economy, characters, architecture, dialogue, and progression.
+This is not intended to be a conventional chess game with a story attached. It should feel like a genuine RPG in which chess happens to be the dominant sport and cultural activity.
+1.2 Genre
+	•	Open-world RPG
+	•	Chess adventure
+	•	Exploration and collection
+	•	Story-driven progression
+	•	Turn-based chess competition
+1.3 Main inspirations
+Pokémon Black and White
+	•	Pixel-art presentation.
+	•	Overworld exploration.
+	•	Towns and routes.
+	•	Character interaction.
+	•	Collectible progression milestones.
+	•	A regional championship structure.
+	•	A colourful, memorable world.
+Stardew Valley
+	•	Peaceful rural atmosphere.
+	•	Farming-community character and setting.
+	•	Charming NPC interactions.
+	•	A world that feels lived in.
+These are visual and structural inspirations only. The game must have original characters, locations, artwork, assets, writing, branding, and identity.
+1.4 Target audience and rating
+	•	Target rating: E for Everyone.
+	•	Accessible to children and casual players.
+	•	Chess enthusiasts should find the competitive system meaningful.
+	•	Players with limited chess knowledge should still be able to enjoy the adventure.
+1.5 Intended playtime
+Approximately 10–20 hours for a normal playthrough.
+The game should encourage exploration and optional activities without requiring excessive grinding.
+ 
+⸻
+ 
+2. CORE DESIGN PHILOSOPHY
+The most important design principle is:
+A player should not need to be particularly good at chess to enjoy the adventure, explore the world, meet characters, and collect most of the badges.
+The game must not become inaccessible to casual chess players.
+The first seven badges should be achievable by a broad range of players, with appropriate difficulty scaling.
+The regional championship is intended to be the genuine chess skill test.
+Other guiding principles:
+	1.	Exploration should be rewarding independently of chess performance.
+	2.	The world should feel alive rather than like a collection of chess menus.
+	3.	Chess should influence everyday life throughout the world.
+	4.	Players should be encouraged to learn and improve, not punished for being inexperienced.
+	5.	The game should be fully playable offline.
+	6.	The economy should reward progress without creating excessive wealth or frustrating shortages.
+	7.	Essential progression should never depend on an NPC being available at a particular time.
+	8.	Optional systems should enrich the adventure without becoming mandatory obstacles.
+ 
+⸻
+ 
+3. PLAYER CHARACTER AND INTRODUCTION
+3.1 Player character
+The player chooses to play as a boy or a girl.
+	•	The player character is approximately 10 years old.
+	•	The adventure likely begins on the player’s tenth birthday.
+	•	The player chooses their character’s name.
+	•	The character lives with their parents in Board Town.
+The tenth birthday is a potential opening-story device. The parents may acknowledge the occasion during the introduction.
+3.2 Family
+The player’s father is a legendary chess player.
+He introduces the player to chess and plays a tutorial match at home.
+This provides a natural opportunity to teach:
+	•	Chessboard orientation.
+	•	Piece movement.
+	•	Basic rules.
+	•	Captures.
+	•	Check and checkmate.
+	•	How matches work in the game.
+The father’s reputation and history may become relevant to the overarching story, but his deeper backstory remains undecided.
+3.3 Home
+The player begins in the family home in Board Town.
+Known details:
+	•	The house serves as the initial tutorial location.
+	•	There is a fish tank.
+	•	The player’s pet fish is named Fischer.
+	•	The player receives a birthday gift that becomes an inventory item.
+The birthday gift has not yet been decided.
+ 
+⸻
+ 
+4. WORLD AND GEOGRAPHY
+4.1 Region
+The game takes place in one fictional region.
+The region name will also become the game’s title.
+This is a particularly important branding decision because the name needs to work as:
+	•	A fictional geographical location.
+	•	A standalone commercial video game title.
+	•	A recognisable brand on Steam and mobile app stores.
+Naming direction
+Confirmed preferences:
+	•	One invented word rather than a two-word title.
+	•	A mixture of natural-sounding geographical names and subtle chess references.
+	•	Catchy and easy to pronounce.
+	•	Suitable for a colourful RPG world.
+	•	Not overly literal or obviously a chess dictionary term.
+The original candidate Gambitia was attractive because it sounded like a fantasy region and contained a subtle chess reference. However, an existing chess-learning app uses that name, so it should not be adopted without substantial clearance.
+Chesstopia was also considered but rejected because an existing game uses the name Chesstopia and a closely related Chessatopia trademark application exists in the chess education/video-game space.
+Neither name should be treated as an available option.
+Other previously suggested names included Gamboria, Gambelora, Gambalara, Caissoria, Caisterra, Castellora, Rovellia, Crestalia, Tavellia, Chesoria, Chessara, Chessorra, Chesvara, Chesloria and Chesovia. None has been approved. Some have potential existing-brand conflicts and should not be assumed available.
+Important: Do not finalize a region name without the player’s explicit approval. Preliminary internet searches are not legal trademark clearance.
+4.2 Town structure
+The intended world structure is:
+	•	9 towns in total.
+	•	2 intermediate locations or areas.
+	•	1 regional championship destination.
+The nine towns consist of:
+	•	1 starting town without a badge.
+	•	8 badge towns, each with a chess club and a town champion.
+The player must earn all eight badges to qualify for the regional championship.
+4.3 Known towns
+Town 1: Board Town
+Status: Confirmed name and starting location.
+	•	Player’s home town.
+	•	No badge.
+	•	Contains the player’s family home.
+	•	Contains the opening tutorial.
+	•	The father introduces chess.
+	•	The player begins their adventure here.
+Town 2: Pawn Valley
+Status: Confirmed name and Badge 1 location.
+	•	Farming community.
+	•	Peaceful, rural atmosphere.
+	•	Inspired partly by the feel of Stardew Valley.
+	•	Contains the first badge’s chess club and champion.
+Town 3: Unnamed
+Status: Open.
+	•	Badge 2 location.
+	•	Environment and identity undecided.
+Potential earlier naming ideas included Mapleford, Ashwood, Cedarbrook, Birch Hollow, Alderbrook, Cedarwick, Brambleford, Millhaven, Ashbourne, Rookwood, Oakridge and Wickford. These are suggestions only, not approved names.
+Town 4: Unnamed
+Status: Open.
+	•	Badge 3 location.
+	•	Contains a bicycle shop.
+	•	The player can purchase a bicycle to improve movement speed around the overworld.
+	•	Jon appears here during the story.
+Town 5: Queen City
+Status: Confirmed name and Badge 4 location.
+	•	Large city.
+	•	Important story location.
+	•	The player will have a reason to return later in the adventure.
+	•	Contains the fourth badge’s chess club and champion.
+Town 6: Unnamed
+Status: Open.
+	•	Badge 5 location.
+	•	Jon appears here again.
+Town 7: Unnamed
+Status: Open.
+	•	Badge 6 location.
+	•	Contains a special night-only chess club.
+	•	The club has a speakeasy-style atmosphere.
+	•	It operates between 8 PM and 4 AM.
+Town 8: Unnamed
+Status: Open.
+	•	Badge 7 location.
+	•	Jon appears here again.
+Town 9: Unnamed
+Status: Open.
+	•	Badge 8 location.
+	•	Final badge before regional championship qualification.
+4.4 Intermediate locations
+There are two additional locations between towns.
+Their exact names, geography, environments, and purposes are undecided.
+They should help the world feel like a connected region rather than a sequence of isolated towns.
+Possible functions include:
+	•	Routes and wilderness.
+	•	Exploration areas.
+	•	Hidden characters.
+	•	Collectibles.
+	•	Optional chess encounters.
+	•	Story-related discoveries.
+Earlier name suggestions included Middlegame Meadows, Crossroads, Halfmove Hollow, The Long Diagonal, Endgame Pass, Checkpoint Ridge, Quietus Woods and Last Light Valley. None is approved.
+4.5 Regional championship destination
+There is a dedicated destination for the regional championship.
+Its name, architecture, layout, story events, and tournament structure remain open.
+Earlier name ideas included Crownspire, Grandboard, Kingshaven and Crown City. None is approved.
+4.6 Map requirements
+The world should use a Pokémon-like regional map.
+It should clearly show:
+	•	Towns.
+	•	Routes.
+	•	Intermediate areas.
+	•	Important landmarks.
+	•	The championship destination.
+	•	Connections between locations.
+The player should gradually discover the region through exploration.
+ 
+⸻
+ 
+5. BADGES AND PROGRESSION
+5.1 Eight badges
+The player earns eight badges by defeating the best chess player in each badge town.
+Each town has a chess club.
+The badge is awarded by defeating that town’s champion, not necessarily by winning a traditional multi-round tournament.
+The player must collect all eight badges to enter the regional championship.
+Board Town does not have a badge.
+5.2 Badge progression
+The current baseline Rating targets for town champions are provisional:
+Badge	Town	Baseline champion Rating
+1	Pawn Valley	200
+2	Town 3	250
+3	Town 4	350
+4	Queen City	400
+5	Town 6	500
+6	Town 7	600
+7	Town 8	800
+8	Town 9	1,000
+These are not final values. They must be adjusted according to the player’s selected starting difficulty.
+5.3 Accessibility
+The game should not force players to become advanced chess players just to enjoy the story.
+Difficulty scaling is essential.
+The regional championship should be meaningfully harder than the ordinary badge progression.
+ 
+⸻
+ 
+6. PLAYER RATING SYSTEM
+6.1 Terminology
+Use the word Rating throughout the game.
+The system will use an Elo-like numerical model, but the player-facing term should simply be Rating.
+Rating is a major status symbol in the fictional world.
+Characters discuss it, clubs display it, and the regional leaderboard tracks it.
+6.2 Starting Rating
+The player starts at a minimum Rating of 100.
+6.3 Difficulty selection
+At the beginning of the game, the player selects a starting chess difficulty range.
+The current proposed options are:
+Difficulty	Starting Rating range
+1	100–300
+2	300–600
+3	600–900
+4	900–1,200
+5	1,200–1,500
+6	1,500–2,100
+7	2,100+
+The precise selection interface and starting values are undecided.
+6.4 Scaling requirements
+This is one of the most important systems requiring further mathematical design.
+The selected difficulty should influence:
+	•	Starting player Rating.
+	•	Town champion Ratings.
+	•	NPC Ratings.
+	•	Jon’s later Ratings.
+	•	The difficulty of the regional championship.
+	•	The strength of opponents encountered throughout the region.
+The game must not simply use the same fixed champion Ratings for every player.
+For example, a lower-difficulty playthrough might have a Badge 4 champion around 150 Rating, while a higher-difficulty playthrough could have a much stronger Badge 4 champion.
+These examples are illustrative, not approved formulas.
+The scaling system must be tested across all seven selections to ensure:
+	•	Progression feels consistent.
+	•	Opponents remain appropriately challenging.
+	•	Players do not become trapped by a difficulty selection.
+	•	The championship remains suitably demanding.
+	•	Ratings remain mathematically credible.
+The selected difficulty is not necessarily a permanent Rating ceiling.
+6.5 NPC Rating ranges
+NPCs encountered between badges should generally have Ratings around 100 below to 50 above the relevant badge champion.
+This is a provisional balancing guideline.
+6.6 NPC refusal rule
+An NPC may refuse a chess challenge if the player’s Rating is at least 300 points higher than theirs.
+This creates a believable social and competitive system.
+Essential town champions must always remain challengeable, regardless of Rating difference or time of day.
+6.7 Rating rewards
+	•	Winning matches changes Rating according to the Rating system.
+	•	Coaching can provide a very small Rating increase.
+	•	A chess book item provides +1 Rating per win, with a maximum of one bonus per win.
+	•	Losing a match should be recorded as a genuine loss.
+The exact Rating formula and coaching reward remain open.
+ 
+⸻
+ 
+7. JON — THE RIVAL
+7.1 Introduction
+The player meets a rival named Jon early in the adventure.
+Jon is also new to chess.
+He begins at 100 Rating.
+His mother was a chess champion.
+7.2 Chess identity
+Jon plays the Caro-Kann Defense as Black.
+This is part of his chess identity and can be reflected in his dialogue and playing style.
+7.3 Appearances
+Jon reappears at:
+	1.	Town 4 — Badge 3 town.
+	2.	Town 6 — Badge 5 town.
+	3.	Town 8 — Badge 7 town.
+	4.	Regional championship final.
+7.4 Rating progression
+Jon’s later Rating should scale with the selected difficulty.
+His Rating at each encounter should be around the next relevant badge level or otherwise appropriate to the player’s progression.
+Exact values remain open.
+7.5 Championship outcome
+If the player loses the regional championship final, Jon wins.
+His Rating increases to the maximum appropriate for that difficulty setting.
+The player can still challenge him after the championship.
+7.6 Outstanding Jon decisions
+	•	Personality.
+	•	Dialogue style.
+	•	Character design.
+	•	Motivation.
+	•	Relationship with the player.
+	•	Relationship with his mother.
+	•	Whether he has a significant connection to the overarching story.
+	•	Whether his rivalry is friendly, competitive, or occasionally antagonistic.
+ 
+⸻
+ 
+8. STORY AND ANTAGONIST
+8.1 Need for an overarching story
+The game needs a central story that gives the player a reason to explore between chess matches.
+The eight badges provide the competitive progression, but the adventure should have a separate narrative thread.
+The player should encounter story events in different towns, with Queen City serving as an important location that they later revisit.
+8.2 Antagonist concept
+One early idea is an organisation involved in a chess cheating ring.
+This could be similar in broad structural terms to an adventure-game villain organisation, but it needs its own original identity and motivation.
+A potential issue has been identified:
+The game world is strongly based around physical chess culture. A cheating plot focused exclusively on online chess may not feel integrated into the world.
+The cheating method or organisation’s activities therefore need to make sense in the physical world too.
+Possible broad directions:
+	•	Manipulation of tournament results.
+	•	Corruption within competitive chess.
+	•	Manipulation of player Ratings.
+	•	A fictional cheating technique.
+	•	A network influencing chess clubs and competitions.
+No antagonist concept has been finalized.
+8.3 Humour and references
+The game can include subtle humorous references to real-world chess cheating controversies.
+One idea is a very indirect reference to the famous vibrator-related chess scandal.
+This must remain:
+	•	Subtle.
+	•	Fictionalised.
+	•	Appropriate for an E-rated game.
+	•	Never explicitly explained or confirmed.
+The game should not reproduce inappropriate details.
+8.4 Father’s potential involvement
+The player’s father is a chess legend.
+His past may provide a connection to the central story, but this is entirely undecided.
+Do not assume he is involved in the antagonist organisation or that he has a secret past until explicitly approved.
+ 
+⸻
+ 
+9. LIVING WORLD: TIME, WEATHER AND NPCs
+9.1 Real-time day/night cycle
+The world uses a real-time day/night cycle.
+It is not based on the player sleeping to advance time.
+The world should visually and behaviourally change throughout the day.
+9.2 NPC routines
+NPCs have daily routines.
+Examples:
+	•	NPCs move between locations.
+	•	Some NPCs go home at night.
+	•	Some NPCs are only available at night.
+	•	Characters can have different dialogue depending on the time.
+	•	Some locations become more atmospheric at night.
+However, essential progression must never be blocked by time.
+9.3 Chess clubs
+Town champions must remain available for challenges and rematches at all times.
+Normal town facilities should not become inaccessible in a way that blocks progression.
+Night-only chess club
+Badge 6 town contains a speakeasy-style chess club.
+Operating hours:
+	•	Opens at 8 PM.
+	•	Closes at 4 AM.
+This is a special location, not a rule that applies to all chess clubs.
+9.4 Weather
+Proposed weather conditions:
+	•	Sunny.
+	•	Overcast.
+	•	Light rain.
+	•	Thunderstorm.
+	•	Snow.
+Snow is restricted to the calendar period December 10 through February 25.
+Weather uses the actual calendar date.
+Weather should influence:
+	•	Visual appearance.
+	•	Lighting.
+	•	Sound.
+	•	NPC behaviour.
+	•	Ambient atmosphere.
+Weather must never prevent essential progression.
+9.5 NPC simulation
+NPCs should feel like living people who participate in the world’s chess culture.
+Every relevant NPC has:
+	•	A Rating.
+	•	Match history.
+	•	A location or routine.
+	•	Dialogue.
+	•	Competitive behaviour.
+However, the game should not run actual chess matches between NPCs in the background.
+Instead, their Ratings should periodically adjust as if simulated matches had taken place.
+The system needs controlled, lightweight fluctuations.
+Avoid:
+	•	Uncontrolled Rating inflation.
+	•	Uncontrolled Rating deflation.
+	•	Implausible leaderboard changes.
+	•	Excessive background processing.
+The system should be designed to maintain believable Rating distributions.
+ 
+⸻
+ 
+10. REGIONAL LEADERBOARD
+The player’s phone displays the regional leaderboard.
+The leaderboard should show:
+	•	NPC names.
+	•	Ratings.
+	•	Relative ranking.
+	•	Player position.
+	•	Relevant changes over time.
+The leaderboard is locally simulated and does not require an internet connection.
+It is a regional in-game system, not a global online ranking.
+The player’s Rating and NPC Ratings change as a result of:
+	•	Player matches.
+	•	NPC match-history adjustments.
+	•	Periodic simulated activity.
+The player’s position should respond to these changes.
+ 
+⸻
+ 
+11. ECONOMY AND CURRENCY
+11.1 Core principle
+The player should have enough money to buy useful items and participate in the world, but should not become excessively wealthy.
+The economy needs careful balancing.
+It must never create a situation where a player becomes unable to progress because of accumulated losses or spending.
+11.2 Income sources
+Potential sources include:
+	•	Winning chess matches.
+	•	Selling found items.
+	•	Exploration rewards.
+	•	Other optional activities.
+11.3 Expenses
+Potential spending includes:
+	•	Buying items.
+	•	Coaching.
+	•	Post-game reviews.
+	•	Chess club membership.
+	•	Bicycle purchase.
+	•	Other optional services.
+11.4 Match rewards and penalties
+A provisional example:
+If winning a match earns $1,000, losing might cost $200.
+The intended principle is that a loss costs less than a win earns.
+Earlier illustrative values included:
+	•	Ordinary win: +$100.
+	•	Ordinary loss: -$20.
+	•	Champion win: +$500.
+	•	Champion loss: -$100.
+	•	Coaching: $150.
+These values are examples only and are not approved.
+11.5 Selling items
+Shops buy items from the player at 50% of their original purchase price.
+This is a provisional economy rule.
+Found items may be sold for money.
+11.6 Club membership fees
+A possible system is a one-time membership fee for each badge-town chess club.
+Potential design:
+	•	One payment per town.
+	•	Permanent membership.
+	•	No recurring fees.
+	•	No repeat payment for rematches or later visits.
+	•	Membership allows access to the champion and club services.
+	•	Board Town’s starting club could be free.
+Illustrative placeholder prices previously discussed:
+Club	Potential fee
+Badge Town 1	$50
+Badge Town 2	$100
+Badge Town 3	$150
+Badge Town 4	$200
+Badge Town 5	$250
+Badge Town 6	$300
+Badge Town 7	$350
+Badge Town 8	$400
+Total: $1,800.
+This is a proposed feature, not a confirmed decision.
+If implemented, the fees must not create a progression roadblock.
+11.7 Economy modelling requirement
+Before finalising prices, create a mathematical economy model.
+It should simulate:
+	•	Average player wins and losses.
+	•	Expected income per town.
+	•	Membership expenses.
+	•	Coaching expenses.
+	•	Review expenses.
+	•	Shop purchases.
+	•	Item sales.
+	•	Optional rewards.
+	•	Remaining player balance.
+Test different player skill levels and spending behaviours.
+Ensure that the player can afford essential progression while optional purchases remain meaningful.
+ 
+⸻
+ 
+12. ITEMS AND INVENTORY
+Items are divided into purchasable and discoverable categories.
+12.1 Purchasable items
+Blunder Juice
+Formal concept: Anti-Blunder Juice.
+A mainstream consumer product used by chess players throughout the world.
+It is legal for all chess matches.
+It is not cheating and is not treated as suspicious.
+It should be as ordinary and popular as an energy drink.
+World integration:
+	•	Commercials on TV.
+	•	Radio advertisements.
+	•	Billboards.
+	•	Posters in chess clubs.
+	•	Shop displays.
+	•	NPC conversations.
+	•	Product sponsorships.
+Possible future development:
+	•	Product branding.
+	•	Company name.
+	•	Logo.
+	•	Flavours.
+	•	Advertising jingles.
+	•	NPC opinions and jokes.
+Blunder Juice mechanics
+Before a match, the player can use Blunder Juice.
+During the match:
+	1.	The engine evaluates the player’s move.
+	2.	If the move qualifies as a blunder, the player receives an immediate warning.
+	3.	The player can undo the move before the opponent responds.
+Important requirements:
+	•	Legal in all match types.
+	•	Legal in badge matches.
+	•	Legal in the regional championship.
+	•	Does not become restricted to casual play.
+	•	Warning threshold must be carefully tuned.
+The threshold should avoid warning the player about every small positional disadvantage.
+White Bracelet
+Guarantees that the player receives White in the next match.
+Consumed after use.
+Black Bracelet
+Guarantees that the player receives Black in the next match.
+Consumed after use.
+Bicycle
+A permanent movement-speed upgrade.
+Purchased at the bicycle shop in the Badge 3 town.
+12.2 Findable items
+Lucky Ring
+A rare collectible.
+Proposed effect:
+	•	1% chance that an opponent makes a blunder or fails to notice the player’s blunder.
+The precise interpretation and mechanics need clarification and balancing.
+The item can be sold for a good amount of money.
+Chess Book
+Provides +1 Rating per win.
+Maximum of one bonus per win.
+The exact duration, stacking behaviour, and whether multiple books exist remain open.
+12.3 Additional items
+More purchasable and discoverable items will be designed later.
+All items should have meaningful gameplay or economic purposes.
+ 
+⸻
+ 
+13. CHESS CLUBS, COACHING AND GAME REVIEWS
+13.1 Chess clubs
+Each badge town has a chess club.
+Clubs are important social and progression locations.
+They contain:
+	•	The town’s strongest player.
+	•	Other chess-playing NPCs.
+	•	Potential coaches.
+	•	Chess-related dialogue.
+	•	Competitive activity.
+13.2 Coaching
+Chess clubs offer paid coaching.
+Potential coaching activities:
+	•	Tactical training.
+	•	General chess improvement.
+	•	Lessons and advice.
+	•	Other Rating-improvement services.
+Coaching provides a very small Rating increase.
+A player may earn a Rating increase from coaching at most once per town per in-game day.
+This restriction applies to Rating-earning coaching only.
+13.3 Post-game review
+A separate service allows players to pay a coach to review a completed match.
+The review uses the chess analysis engine.
+It identifies:
+	•	Blunders.
+	•	Mistakes.
+	•	Inaccuracies.
+	•	Missed tactical opportunities.
+	•	Better alternatives.
+	•	Critical moments.
+The coach communicates the findings through:
+	•	Characterful dialogue.
+	•	Accessible explanations.
+	•	Visual board demonstrations.
+	•	Clear suggestions for improvement.
+This system should be useful to beginners and experienced players.
+Important distinction
+Post-game reviews are unlimited.
+The player may purchase as many reviews as they can afford.
+Game reviews do not provide Rating increases.
+The one Rating-earning coaching session per town per day rule does not limit post-game reviews.
+ 
+⸻
+ 
+14. PLAYER PROFILE
+The game includes a profile screen inspired by the Pokémon trainer card.
+It should display:
+	•	Player name.
+	•	Start date.
+	•	Current Rating.
+	•	Total games played.
+	•	Time spent playing.
+	•	Badges earned.
+	•	Empty slots for missing badges.
+	•	Currency.
+	•	Wins and losses, if included.
+The profile should provide a clear summary of the player’s adventure.
+Match losses must be recorded as genuine losses.
+The player can return to an NPC and challenge them again if eligible.
+ 
+⸻
+ 
+15. CHESS ENGINE AND ANALYSIS SYSTEM
+15.1 Shared chess analysis infrastructure
+The game requires a real chess engine or equivalent validated chess analysis system.
+The same underlying chess-analysis infrastructure should support three different features.
+Mode A: Blunder Juice
+Real-time move evaluation.
+Requirements:
+	•	Evaluate the player’s move.
+	•	Detect blunders.
+	•	Display a warning.
+	•	Allow an undo before the opponent responds.
+Mode B: Post-game review
+Full-game analysis.
+Requirements:
+	•	Analyse the completed game.
+	•	Identify mistakes and missed opportunities.
+	•	Find better moves.
+	•	Identify critical moments.
+	•	Produce understandable feedback.
+Mode C: Championship opponents
+Generate chess moves for strong opponents.
+Requirements:
+	•	Provide calibrated opponent strength.
+	•	Support high-level play.
+	•	Avoid relying on arbitrary Rating labels as a substitute for actual chess strength.
+15.2 Engine strength calibration
+An opponent’s displayed Rating and their actual chess-playing strength must be benchmarked.
+Do not assume that setting a chess engine to a particular difficulty automatically makes it equivalent to a human player at that Rating.
+Testing should use:
+	•	Representative game samples.
+	•	Engine benchmarks.
+	•	Win-rate calibration.
+	•	Move quality analysis.
+	•	Multiple skill levels.
+15.3 Offline requirement
+The chess engine must work locally.
+Potential approaches include:
+	•	A locally embedded engine.
+	•	WebAssembly for browser-based builds.
+	•	Native integration for desktop and mobile.
+The exact engine and implementation approach remain undecided.
+The system must work without internet access.
+ 
+⸻
+ 
+16. VISUAL DIRECTION
+16.1 Art style
+The intended visual direction is inspired by Pokémon Black and White.
+Key characteristics:
+	•	Detailed pixel-art environments.
+	•	Memorable character sprites.
+	•	Colourful towns.
+	•	Distinct environmental identities.
+	•	Smooth character movement.
+	•	Layered environments.
+	•	Atmospheric lighting.
+	•	Environmental animation.
+All art must be original.
+16.2 Chess-themed architecture
+Chess should be visible throughout the world without making every location look identical.
+Examples:
+	•	Checkered floors.
+	•	Rook-inspired towers.
+	•	Knight statues.
+	•	Queen monuments.
+	•	Chessboard plazas.
+	•	Chess-themed furniture.
+	•	Chess-inspired building designs.
+	•	Subtle chess patterns in public spaces.
+16.3 Town identities
+Each town needs its own visual identity.
+Examples already established:
+	•	Board Town: welcoming starting town.
+	•	Pawn Valley: peaceful agricultural community.
+	•	Queen City: large, energetic city.
+	•	Badge 6 town: mysterious night-club atmosphere.
+Other towns remain to be developed.
+ 
+⸻
+ 
+17. AUDIO AND ATMOSPHERE
+Each town should have its own music and sound identity.
+Potential directions:
+	•	Board Town: warm and nostalgic.
+	•	Pawn Valley: peaceful and pastoral.
+	•	Queen City: energetic and urban.
+	•	Night chess club: mysterious and atmospheric.
+	•	Championship destination: dramatic and prestigious.
+Additional sound requirements:
+	•	Footsteps.
+	•	Chess-piece movement.
+	•	Captures.
+	•	Check and checkmate.
+	•	Rain.
+	•	Thunder.
+	•	Wind and environmental ambience.
+	•	Town-specific environmental sounds.
+Music and sound should reinforce the feeling of a living world.
+ 
+⸻
+ 
+18. CHESS-CENTRIC WORLD CULTURE
+Chess is the dominant sport and a major part of everyday life.
+It should feel like football or another major cultural sport in the real world.
+Examples:
+	•	Television programmes discuss chess.
+	•	Radio stations report chess results.
+	•	Chess competitions are public events.
+	•	Restaurants and cafés have chess themes.
+	•	Architecture uses chess imagery.
+	•	Chess clubs are community centres.
+	•	Player Ratings are a source of status.
+	•	NPCs casually discuss matches and famous players.
+	•	Commercial products target chess enthusiasts.
+18.1 Humour
+The world should include occasional subtle jokes.
+One planned idea is a chess legend whose Rating is over 9000.
+This is a playful reference and should not be overexplained.
+ 
+⸻
+ 
+19. PLATFORM AND COMMERCIAL STRATEGY
+19.1 Initial development approach
+An early browser version will be used for private, low-scale testing.
+It is not intended to launch as a free public browser game.
+After the prototype and game systems are sufficiently developed, the browser version should become private or otherwise remain a development/testing build.
+19.2 Intended commercial platforms
+	•	Steam.
+	•	Apple App Store.
+	•	Google Play.
+19.3 Pricing
+The current preferred target is approximately $2.99 across platforms.
+Earlier possibilities included $1.99 and a maximum of $5.00.
+The final price has not been approved.
+Consider:
+	•	Platform fees.
+	•	Taxes.
+	•	Regional pricing.
+	•	Payment processing.
+	•	Development and support costs.
+The developer’s personal success benchmark is approximately 27,000 downloads. This is an aspiration, not a validated sales forecast.
+19.4 Offline-first design
+Full offline functionality is a core requirement.
+The game should support:
+	•	Exploration.
+	•	Chess matches.
+	•	Badges.
+	•	NPC interactions.
+	•	Currency.
+	•	Items.
+	•	Player profile.
+	•	Local leaderboard.
+	•	Progression.
+	•	Story.
+	•	Saving and loading.
+No internet connection should be required for normal gameplay.
+19.5 Accounts and cloud saves
+Optional future features may include:
+	•	User accounts.
+	•	Cloud saves.
+	•	Cross-device progression.
+	•	Multiplayer.
+These are not launch requirements.
+They should not compromise the offline-first architecture.
+ 
+⸻
+ 
+20. SAVE SYSTEM AND TECHNICAL ARCHITECTURE
+20.1 Local saves
+The game needs reliable local save functionality.
+Save data should include:
+	•	Player name.
+	•	Character selection.
+	•	Selected difficulty.
+	•	Current Rating.
+	•	NPC Ratings.
+	•	NPC match histories.
+	•	Inventory.
+	•	Currency.
+	•	Badges.
+	•	Story progression.
+	•	Discovered locations.
+	•	NPC interactions.
+	•	Profile statistics.
+	•	World simulation state.
+	•	Relevant quest and activity progress.
+20.2 Save reliability
+The save system should support:
+	•	Versioning.
+	•	Migration between game versions.
+	•	Corruption detection.
+	•	Recovery where possible.
+	•	Safe writes.
+	•	Avoiding accidental loss of progress.
+20.3 Technical architecture
+No game engine or technical framework has been selected.
+The architecture should support:
+	•	Browser prototyping.
+	•	Steam desktop deployment.
+	•	Apple mobile deployment.
+	•	Android mobile deployment.
+	•	Keyboard and mouse.
+	•	Touch controls.
+	•	Local chess engine execution.
+	•	Offline saving.
+	•	Data-driven NPCs.
+	•	Data-driven dialogue.
+	•	Data-driven locations.
+	•	Centralised Rating logic.
+	•	Centralised economy logic.
+	•	Modular quests and story events.
+The technical framework should be selected after comparing the requirements across all intended platforms.
+Do not prematurely commit to a technology stack.
+ 
+⸻
+ 
+21. DEVELOPMENT SCOPE AND PRIORITIES
+21.1 Essential systems
+The following systems define the core product:
+	1.	Overworld movement and exploration.
+	2.	Towns and connected routes.
+	3.	Player character.
+	4.	Chess match interface.
+	5.	Local chess engine.
+	6.	Player Rating.
+	7.	NPC Ratings.
+	8.	Eight badge progression.
+	9.	Regional championship.
+	10.	NPC dialogue and interactions.
+	11.	Inventory and items.
+	12.	Currency and shops.
+	13.	Save/load system.
+	14.	Player profile.
+	15.	Regional leaderboard.
+	16.	Day/night cycle.
+	17.	Weather.
+	18.	Offline functionality.
+21.2 Important secondary systems
+	•	Chess coaching.
+	•	Post-game analysis.
+	•	Blunder Juice.
+	•	Bicycle movement upgrade.
+	•	NPC daily routines.
+	•	Night-only chess club.
+	•	Rare collectibles.
+	•	Overarching story and antagonist.
+	•	Environmental animations.
+	•	Town-specific music.
+21.3 Potential later additions
+	•	Cloud saves.
+	•	User accounts.
+	•	Multiplayer.
+	•	Additional optional activities.
+	•	More items.
+	•	Additional post-game content.
+These should not distract from completing the core offline RPG.
+ 
+⸻
+ 
+22. CURRENT DESIGN STATUS
+This section is particularly important for future collaborators.
+Do not treat every idea in this document as final.
+22.1 Confirmed or strongly established
+	•	Chess-themed open-world RPG.
+	•	Pokémon-inspired exploration structure.
+	•	Pokémon Black and White-inspired pixel-art direction.
+	•	Approximately 50/50 adventure and chess balance.
+	•	10–20-hour target playtime.
+	•	E for Everyone.
+	•	Player chooses boy or girl.
+	•	Player character is approximately 10 years old.
+	•	Starting town is Board Town.
+	•	Father’s role as a chess legend and tutorial opponent.
+	•	Pet fish named Fischer.
+	•	Eight badges from eight town champions.
+	•	Board Town has no badge.
+	•	Pawn Valley is the first badge town.
+	•	Queen City is the fourth badge town and important story location.
+	•	Badge 3 town contains a bicycle shop.
+	•	Badge 6 town contains a night-only chess club operating 8 PM–4 AM.
+	•	All eight badges required for regional championship.
+	•	Casual players should be able to enjoy most of the adventure without advanced chess ability.
+	•	Regional championship is the main high-skill test.
+	•	Rating is the player-facing term.
+	•	Starting difficulty selection has seven proposed Rating bands.
+	•	Jon starts at 100 Rating.
+	•	Jon plays the Caro-Kann as Black.
+	•	Jon appears in Badge 3, Badge 5, Badge 7 towns and the championship final.
+	•	Real-time day/night cycle.
+	•	Essential champions always challengeable.
+	•	Weather system with seasonal snow.
+	•	NPC Ratings can change through controlled simulation, without background chess matches.
+	•	Local regional leaderboard on player’s phone.
+	•	Blunder Juice is legal for all match types.
+	•	Blunder Juice is a mainstream consumer product in the world.
+	•	White and Black Bracelets influence the colour of the next match.
+	•	Bicycle is a permanent movement upgrade.
+	•	Lucky Ring and Chess Book are planned collectible concepts.
+	•	Paid post-game reviews use chess engine analysis.
+	•	Reviews can be purchased without a daily limit and do not award Rating.
+	•	Rating-earning coaching is limited to one session per town per in-game day.
+	•	Full offline gameplay is required.
+	•	Local saves are required.
+	•	Commercial platform targets are Steam, Apple App Store and Google Play.
+22.2 Provisional
+	•	Badge champion baseline Ratings.
+	•	Exact difficulty scaling formula.
+	•	NPC Rating distributions.
+	•	Jon’s later Ratings.
+	•	Currency amounts and rewards.
+	•	Loss penalties.
+	•	Coaching prices and Rating rewards.
+	•	One-time club membership fee.
+	•	Club membership prices.
+	•	Lucky Ring’s exact effect.
+	•	Chess Book duration and stacking rules.
+	•	Exact Blunder Juice blunder threshold.
+	•	Starting birthday gift.
+	•	Exact opening birthday sequence.
+	•	Regional championship opponent Ratings.
+	•	Exact final playtime.
+	•	$2.99 launch price.
+	•	27,000-download success benchmark.
+	•	Technical implementation approach.
+22.3 Open decisions
+Naming
+	•	Final region and game title.
+	•	Remaining town names.
+	•	Intermediate location names.
+	•	Championship destination name.
+	•	Club names.
+	•	Product/company branding.
+World
+	•	Complete regional map.
+	•	Route layouts.
+	•	Town environments.
+	•	Town-specific characters.
+	•	Optional exploration activities.
+Story
+	•	Antagonist organisation.
+	•	Main story arc.
+	•	Cheating-ring concept.
+	•	Queen City story events.
+	•	Father’s backstory.
+	•	Jon’s full character arc.
+	•	Ending variations.
+Chess
+	•	Exact Rating formula.
+	•	Difficulty scaling.
+	•	Engine selection.
+	•	Engine calibration.
+	•	Opponent strength model.
+	•	Match rewards.
+	•	Championship format.
+Economy
+	•	Currency name.
+	•	Match income.
+	•	Match loss penalties.
+	•	Coaching costs.
+	•	Club fees.
+	•	Shop prices.
+	•	Item prices.
+	•	Exploration rewards.
+	•	Economy balance testing.
+Items
+	•	Additional purchasable items.
+	•	Additional hidden collectibles.
+	•	Blunder Juice branding.
+	•	Lucky Ring final mechanics.
+	•	Chess Book duration.
+Technical
+	•	Game engine.
+	•	Framework.
+	•	Save implementation.
+	•	Cross-platform deployment strategy.
+	•	Offline engine integration.
+	•	Future cloud-save architecture.
+ 
+⸻
+ 
+23. RECOMMENDED NEXT DEVELOPMENT PHASES
+These are suggested production phases, not commitments to a final schedule.
+Phase 1 — Concept completion
+	•	Finalise region/title naming.
+	•	Name the remaining towns.
+	•	Establish regional geography.
+	•	Define the main story.
+	•	Develop Jon.
+	•	Define the antagonist.
+	•	Establish the core progression.
+Phase 2 — Systems design
+	•	Design the Rating formula.
+	•	Model all seven difficulty selections.
+	•	Balance badge champion progression.
+	•	Design NPC Rating simulation.
+	•	Design currency and economy.
+	•	Define item effects.
+	•	Define club membership and coaching systems.
+Phase 3 — Technical prototype
+	•	Select the development framework.
+	•	Build overworld movement.
+	•	Build a working chessboard.
+	•	Integrate a local chess engine.
+	•	Implement player Rating.
+	•	Implement NPC opponent strength.
+	•	Prototype Blunder Juice.
+	•	Prototype post-game review.
+	•	Implement local saving.
+Phase 4 — Vertical slice
+Build a small but polished section of the game containing:
+	•	Board Town.
+	•	One route.
+	•	Pawn Valley.
+	•	A chess club.
+	•	A town champion.
+	•	One badge.
+	•	NPC interactions.
+	•	A shop.
+	•	Inventory.
+	•	Rating progression.
+	•	Day/night cycle.
+	•	Basic weather.
+	•	Save/load.
+This should demonstrate the intended quality of the final experience.
+Phase 5 — Full production
+	•	Complete all nine towns.
+	•	Build both intermediate areas.
+	•	Complete the championship destination.
+	•	Implement all eight badges.
+	•	Add Jon’s full progression.
+	•	Complete the main story.
+	•	Add the full item collection.
+	•	Add the economy.
+	•	Add the leaderboard.
+	•	Complete art, audio, dialogue and environmental details.
+Phase 6 — Testing and release preparation
+	•	Chess engine testing.
+	•	Rating calibration.
+	•	Difficulty testing.
+	•	Economy simulation.
+	•	Save reliability testing.
+	•	Offline testing.
+	•	Cross-platform testing.
+	•	Accessibility testing.
+	•	Performance optimisation.
+	•	Store assets and marketing.
+	•	Release preparation.
+ 
+⸻
+ 
+24. INSTRUCTIONS FOR THE NEXT AI / DEVELOPMENT COLLABORATOR
+The next AI should treat this document as the current source of truth for the project.
+Follow these rules:
+	1.	Preserve all confirmed decisions unless the player explicitly changes them.
+	2.	Never silently turn a provisional idea into a confirmed feature.
+	3.	Keep an explicit distinction between Confirmed, Provisional and Open.
+	4.	Work collaboratively, one meaningful decision at a time.
+	5.	Avoid overwhelming the player with huge lists of questions.
+	6.	Do not invent approval for names, mechanics, storylines or prices.
+	7.	When proposing a design, explain why it works and what trade-offs it creates.
+	8.	Think like a professional game-design studio.
+	9.	Consider implementation cost, player experience, balancing and technical feasibility.
+	10.	Keep the game accessible to casual chess players.
+	11.	Preserve the 50/50 adventure and chess philosophy.
+	12.	Remember that full offline functionality is a core requirement.
+	13.	Keep the eight-badge progression and regional championship structure intact unless explicitly changed.
+	14.	Maintain consistency across the world, Rating system, NPC behaviour, economy and story.
+	15.	When making major changes, update the master document and its version number.
+	16.	Do not claim that a game title or brand is legally available based on a basic internet search.
+	17.	Treat the game as original intellectual property. Do not copy Pokémon characters, locations, artwork, dialogue or assets.
+Most important creative instruction
+The goal is to create a genuinely charming, memorable open-world RPG where chess is part of the fabric of everyday life.
+The player should feel like they are exploring a real region, meeting interesting people, discovering secrets, building friendships and rivalries, collecting badges and gradually becoming a better chess player.
+It should be enjoyable even for someone who starts with very little chess knowledge.
+The adventure comes first. Chess gives the world its identity. The championship gives the journey its ultimate competitive challenge.
+ 
+⸻
+ 
+END OF MASTER HANDOVER DOCUMENT

@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Silkscreen', monospace;
+    --font-body: 'Pixelify Sans', sans-serif;
+    --font-mono: 'VT323', monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+    image-rendering: pixelated;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Pokémon FireRed / LeafGreen (GBA 32-bit) Crisp Dialogue & Menu Windows */
+.gba-window {
+  background-color: #f8f9fc;
+  color: #242c3c;
+  border: 3px solid #2b3548;
+  box-shadow:
+    inset 0 0 0 3px #7fa4cc,
+    inset 0 0 0 5px #dce6f2,
+    4px 4px 0 0 rgba(16, 22, 34, 0.45);
+}
+
+.gba-sign {
+  background-color: #f5f2e6;
+  color: #242834;
+  border: 3px solid #2a3342;
+  box-shadow:
+    inset 0 0 0 2px #8ca878,
+    3px 3px 0 0 rgba(12, 18, 16, 0.48);
+}
+
+.gba-trainer-card {
+  background: linear-gradient(180deg, #f8f2dc 0%, #ede3be 100%);
+  color: #242018;
+  border: 4px solid #2e3d4f;
+  box-shadow:
+    inset 0 0 0 3px #d9a74a,
+    inset 0 0 0 5px #fff9e8,
+    5px 5px 0 0 rgba(10, 15, 22, 0.5);
+}
+
+/* Tactile Game Boy / GBA Handheld Shell */
+.gb-shell {
+  background: linear-gradient(160deg, #4b618a 0%, #374a6e 52%, #293854 100%);
+  border: 4px solid #182133;
+  box-shadow:
+    inset 3px 3px 0 0 rgba(255, 255, 255, 0.24),
+    inset -4px -4px 0 0 rgba(10, 15, 26, 0.55),
+    0 16px 36px rgba(0, 0, 0, 0.6);
+}
+
+.gb-bezel {
+  background: linear-gradient(180deg, #272d38 0%, #1c2029 100%);
+  border: 3px solid #11141a;
+  box-shadow:
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.08),
+    inset -2px -2px 0 0 rgba(0, 0, 0, 0.6);
+}
+
+.gb-dpad-btn {
+  background: linear-gradient(180deg, #323742 0%, #1e222a 100%);
+  color: #9aa4b8;
+  border: 2px solid #101318;
+  box-shadow:
+    inset 1px 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 3px 0 0 #0d1015;
+  transition: transform 60ms ease, background-color 60ms ease;
+}
+
+.gb-dpad-btn:active,
+.gb-dpad-btn[data-active='true'] {
+  transform: translateY(2px);
+  background: #171a21;
+  color: #f8fafc;
+  box-shadow: inset 1px 1px 0 0 rgba(0, 0, 0, 0.6), 0 1px 0 0 #0d1015;
+}
+
+.gb-ab-btn {
+  background: linear-gradient(155deg, #c93b5b 0%, #9c2440 65%, #7a1930 100%);
+  color: #fff2f5;
+  border: 3px solid #3d0c18;
+  box-shadow:
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.35),
+    inset -2px -2px 0 0 rgba(40, 5, 14, 0.5),
+    0 4px 0 0 #260910;
+  transition: transform 60ms ease;
+}
+
+.gb-ab-btn:active,
+.gb-ab-btn[data-active='true'] {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 0 rgba(40, 5, 14, 0.45),
+    0 1px 0 0 #260910;
+}
+
+.gb-meta-btn {
+  background: linear-gradient(180deg, #64718a 0%, #485369 100%);
+  color: #e2e8f0;
+  border: 2px solid #1a2130;
+  box-shadow:
+    inset 1px 1px 0 0 rgba(255, 255, 255, 0.3),
+    0 2px 0 0 #141924;
+  transition: transform 60ms ease;
+}
+
+.gb-meta-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 1px 1px 0 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Handmade 90s / GBA RPG Window Frames for Chess Table, Shop, Title & Submenus */
+.rpg-parchment {
+  background-color: #f6eed8;
+  color: #261b12;
+  border: 3px solid #2b221a;
+  box-shadow:
+    inset 0 0 0 3px #c9a66b,
+    inset 0 0 0 5px #8c6239,
+    5px 5px 0 0 rgba(10, 14, 18, 0.55);
+}
+
+.rpg-wood-panel {
+  background-color: #462d1b;
+  color: #f6ead0;
+  border: 3px solid #1e120a;
+  box-shadow:
+    inset 2px 2px 0 0 #6e482b,
+    inset -2px -2px 0 0 #2d1b0f,
+    4px 4px 0 0 rgba(8, 12, 9, 0.6);
+}
+
+.rpg-win95-panel {
+  background-color: #e2e6ee;
+  color: #1c2433;
+  border: 3px solid #253042;
+  box-shadow:
+    inset 3px 3px 0 0 #ffffff,
+    inset -3px -3px 0 0 #9aa6ba,
+    6px 6px 0 0 rgba(8, 12, 20, 0.65);
+}
+
+.rpg-win95-inset {
+  background-color: #f5f7fa;
+  color: #1e2533;
+  border: 2px solid #7f8ca3;
+  box-shadow:
+    inset 2px 2px 0 0 #b8c2d4,
+    inset -2px -2px 0 0 #ffffff;
+}
+
+.rpg-btn {
+  background-color: #eef2f7;
+  color: #1f293a;
+  border: 3px solid #2b3548;
+  box-shadow:
+    inset 2px 2px 0 0 #ffffff,
+    inset -2px -2px 0 0 #b5c1d4,
+    2px 2px 0 0 rgba(15, 22, 34, 0.45);
+  transition: transform 70ms ease, background-color 70ms ease;
+}
+
+.rpg-btn:hover:not(:disabled) {
+  background-color: #ffffff;
+}
+
+.rpg-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: inset 2px 2px 0 0 #b5c1d4;
+}
+
+.rpg-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rpg-btn-primary {
+  background-color: #e8a435;
+  color: #1f1408;
+  border: 3px solid #2b1e0e;
+  box-shadow:
+    inset 2px 2px 0 0 #fae08c,
+    inset -2px -2px 0 0 #a86814,
+    2px 2px 0 0 rgba(15, 10, 5, 0.5);
+  transition: transform 70ms ease, background-color 70ms ease;
+}
+
+.rpg-btn-primary:hover:not(:disabled) {
+  background-color: #f2b449;
+}
+
+.rpg-btn-primary:active:not(:disabled) {
+  transform: translate(1px, 1px);
+}
+
+.rpg-btn-green {
+  background-color: #469652;
+  color: #f8fcf7;
+  border: 3px solid #1b3820;
+  box-shadow:
+    inset 2px 2px 0 0 #82d48c,
+    inset -2px -2px 0 0 #296332,
+    2px 2px 0 0 rgba(10, 22, 12, 0.55);
+  transition: transform 70ms ease, background-color 70ms ease;
+}
+
+.rpg-btn-green:hover:not(:disabled) {
+  background-color: #54ab61;
+}
+
+.rpg-btn-green:active:not(:disabled) {
+  transform: translate(1px, 1px);
+}
+
+canvas.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes rpgBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(3px); }
+}
+
+.rpg-cursor-bounce {
+  animation: rpgBounce 0.65s steps(2, end) infinite;
+}
+
+@keyframes blunderRejectShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.blunder-reject-shake {
+  animation: blunderRejectShake 0.24s ease-in-out;
+}
+
+@keyframes blunderBannerPop {
+  0% { transform: scale(0.88) translateY(4px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.blunder-banner-pop {
+  animation: blunderBannerPop 0.18s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

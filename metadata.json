@@ -1,0 +1,6 @@
+{
+  "name": "Open-World Chess RPG — Vertical Slice",
+  "description": "An offline-first, pixel-art open-world chess RPG prototype featuring Board Town, Route 1, Pawn Valley, a local chess engine, Blunder Juice, post-game reviews, and regional leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
