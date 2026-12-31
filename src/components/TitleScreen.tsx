@@ -243,7 +243,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             <div className="flex items-center justify-center gap-2 mb-0.5">
               <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#f5c76b] border border-[#2b1a0e] inline-block" />
               <span className="font-display text-[9px] sm:text-xs tracking-[0.2em] text-[#f5c76b]">
-                OPEN-WORLD CHESS RPG
+                CHESS RPG
               </span>
               <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#f5c76b] border border-[#2b1a0e] inline-block" />
             </div>

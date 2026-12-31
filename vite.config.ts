@@ -19,10 +19,10 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'favicon-32x32.png', 'apple-touch-icon.png'],
         manifest: {
           id: base,
-          name: 'Chessoto — Open-World Chess RPG',
+          name: 'Chessoto — Chess RPG',
           short_name: 'Chessoto',
           description:
-            'Explore the region of Chessoto in a handmade pixel-art open-world chess RPG.',
+            'Explore the region of Chessoto in a handmade pixel-art chess RPG.',
           theme_color: '#1b222a',
           background_color: '#141a16',
           display: 'standalone',
