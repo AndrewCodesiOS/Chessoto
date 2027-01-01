@@ -2,7 +2,7 @@
 
 @layer base {
   :root {
-    --font-display: 'Silkscreen', monospace;
+    --font-display: 'Pixelify Sans', sans-serif;
     --font-body: 'Pixelify Sans', sans-serif;
     --font-mono: 'VT323', monospace;
   }
@@ -28,6 +28,8 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.03em;
   }
 
   .font-mono-nums {

@@ -109,6 +109,7 @@ export default function App() {
   const [previousNpcRatings, setPreviousNpcRatings] = useState<Record<string, number>>({});
   const [dialogue, setDialogue] = useState<DialogueState | null>(null);
   const [activeMatchNpc, setActiveMatchNpc] = useState<NpcData | null>(null);
+  const [matchStartInPieceTutorial, setMatchStartInPieceTutorial] = useState(false);
   const [showStartMenu, setShowStartMenu] = useState(false);
   const [startMenuIndex, setStartMenuIndex] = useState(0);
   const [showPhone, setShowPhone] = useState(false);
@@ -784,6 +785,7 @@ export default function App() {
         const target = dialogue.npc;
         sound.playPickup();
         setDialogue(null);
+        setMatchStartInPieceTutorial(false);
         setActiveMatchNpc(target);
       } else if (!dialogue.npc?.isCoach && !dialogue.npc?.isShopkeeper) {
         sound.playDialogueBlip();
@@ -1775,6 +1777,22 @@ export default function App() {
                             </button>
                           )}
 
+                          {dialogue.npc?.isTutorial && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const target = dialogue.npc!;
+                                sound.playPickup();
+                                setDialogue(null);
+                                setMatchStartInPieceTutorial(true);
+                                setActiveMatchNpc(target);
+                              }}
+                              className="rpg-btn-primary px-2 py-0.5 font-display text-[10px] cursor-pointer whitespace-nowrap"
+                            >
+                              ▶ LEARN PIECES
+                            </button>
+                          )}
+
                           {dialogue.npc?.isChessPlayer && (
                             <button
                               type="button"
@@ -1782,13 +1800,14 @@ export default function App() {
                                 const target = dialogue.npc!;
                                 sound.playPickup();
                                 setDialogue(null);
+                                setMatchStartInPieceTutorial(false);
                                 setActiveMatchNpc(target);
                               }}
                               className="rpg-btn-green px-2 py-0.5 font-display text-[10px] cursor-pointer whitespace-nowrap"
                             >
                               ▶{' '}
                               {dialogue.npc.isTutorial
-                                ? 'PLAY TUTORIAL'
+                                ? 'PLAY GAME'
                                 : dialogue.npc.isChampion
                                   ? 'BADGE #1 MATCH'
                                   : 'PLAY CHESS'}
@@ -2100,9 +2119,16 @@ export default function App() {
           playerName={save.playerName}
           playerRating={save.rating}
           inventory={save.inventory}
+          startInPieceTutorial={matchStartInPieceTutorial}
           onConsumeItem={(id) => consumeItemFromInventory(id, 1)}
-          onFinishMatch={handleMatchFinished}
-          onCancel={() => setActiveMatchNpc(null)}
+          onFinishMatch={(outcome) => {
+            setMatchStartInPieceTutorial(false);
+            handleMatchFinished(outcome);
+          }}
+          onCancel={() => {
+            setMatchStartInPieceTutorial(false);
+            setActiveMatchNpc(null);
+          }}
         />
       )}
 

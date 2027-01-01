@@ -1631,8 +1631,8 @@ export const WORLD_NPCS: NpcData[] = [
     lossPenalty: 0,
     dialogue: {
       greeting: [
-        'Happy tenth birthday, kiddo! Every chess journey starts right here at the kitchen table.',
-        'Care for a friendly warm-up game before you head out? I\'ll keep it relaxed so you can get comfortable on the board!',
+        'Happy tenth birthday, kiddo! Every great chess journey starts right here at the kitchen table.',
+        'Before we play our warm-up match—do you already know how all the chess pieces move, or want me to walk you through each piece first?',
       ],
       afterWin: [
         'Brilliant game! You\'ve got real board vision. Take this pocket money and head north up Route 1 toward Pawn Valley when you\'re ready!',
