@@ -269,9 +269,6 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               <p className="text-sm sm:text-base font-semibold text-[#3b2414]">
                 Welcome to the Region of {GAME_TITLE}
               </p>
-              <p className="text-[11px] sm:text-xs text-[#694a2d] mt-0.5">
-                Board Town · Route 1 · Pawn Valley
-              </p>
             </div>
 
             <div className="space-y-2">
@@ -306,7 +303,6 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                   <span>▶</span>
                   <span>NEW ADVENTURE</span>
                 </span>
-                <span className="text-[11px] sm:text-xs font-bold text-[#3b2414]">10TH BIRTHDAY</span>
               </button>
 
               <PWAInstallButton variant="title" />
