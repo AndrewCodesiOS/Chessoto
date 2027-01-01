@@ -1990,8 +1990,8 @@ export const WORLD_NPCS: NpcData[] = [
     lossPenalty: 25,
     dialogue: {
       greeting: [
-        'Ah, welcome to the Board Town Chess Study Hall! Today marks the start of your journey across Chessoto to earn all 8 Regional Badges!',
-        'Try our Endgame Puzzle Station on the left, inspect the showcase sets on the right—and if you feel bold, care to test your openings against an old professor?',
+        'Ah, welcome to the Board Town Study Hall! Every match you play across Chessoto helps me catalogue the region\'s greatest chess games for our Grand Archive!',
+        'Try our Endgame Puzzle Station on the left, inspect the showcase sets on the right—and if you feel bold, care to play a game for the Archive against an old professor?',
       ],
       afterWin: [
         'Remarkable! You play with the poise of a future Grandmaster Plateau contender! Head north to Pawn Valley with pride.',

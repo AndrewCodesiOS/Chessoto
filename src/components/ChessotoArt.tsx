@@ -176,6 +176,102 @@ export const ChessotoPlayerPortrait: React.FC<{
 };
 
 /**
+ * Handcrafted 32-bit GBA-style Pixel Bust Portrait of Professor Rook,
+ * Chessoto's Chess Researcher & Keeper of the Grand Chess Archive.
+ */
+export const ProfessorRookPortrait: React.FC<{
+  className?: string;
+}> = ({ className = 'w-full h-full' }) => {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      shapeRendering="crispEdges"
+      className={className}
+      role="img"
+      aria-label="Professor Rook pixel portrait"
+    >
+      {/* Warm study-hall sky & checkered studio corners */}
+      <rect width="32" height="32" fill="#e6efe9" />
+      <rect x="0" y="0" width="4" height="4" fill="#d3e3d9" />
+      <rect x="4" y="4" width="4" height="4" fill="#d3e3d9" />
+      <rect x="28" y="0" width="4" height="4" fill="#d3e3d9" />
+      <rect x="24" y="4" width="4" height="4" fill="#d3e3d9" />
+      <rect x="0" y="24" width="32" height="8" fill="#cde0d4" />
+
+      {/* Lab coat shoulders & silhouette */}
+      <rect x="5" y="21" width="20" height="11" fill="#1b202b" />
+      <rect x="6" y="22" width="18" height="10" fill="#f1f5f9" />
+      <rect x="6" y="28" width="18" height="4" fill="#cbd5e1" />
+      {/* Lapel creases */}
+      <rect x="10" y="22" width="1" height="9" fill="#94a3b8" />
+      <rect x="19" y="22" width="1" height="9" fill="#94a3b8" />
+
+      {/* Burgundy scholar vest & crisp white shirt collar + crimson tie */}
+      <rect x="11" y="22" width="8" height="10" fill="#7f1d1d" />
+      <rect x="12" y="22" width="6" height="4" fill="#ffffff" />
+      <rect x="14" y="23" width="2" height="8" fill="#b91c1c" />
+      <rect x="14" y="23" width="2" height="2" fill="#dc2626" />
+      {/* Gold lapel rook pin */}
+      <rect x="8" y="25" width="2" height="2" fill="#eab308" />
+
+      {/* Neck */}
+      <rect x="13" y="19" width="4" height="3" fill="#dda87e" />
+
+      {/* Distinguished swept silver hair */}
+      <rect x="8" y="4" width="14" height="14" fill="#1b202b" />
+      <rect x="7" y="7" width="16" height="9" fill="#1b202b" />
+      <rect x="9" y="5" width="12" height="5" fill="#cbd5e1" />
+      <rect x="10" y="5" width="8" height="2" fill="#f8fafc" />
+      <rect x="8" y="8" width="2" height="6" fill="#cbd5e1" />
+      <rect x="20" y="8" width="2" height="6" fill="#cbd5e1" />
+      <rect x="8" y="8" width="1" height="3" fill="#f8fafc" />
+      <rect x="21" y="8" width="1" height="3" fill="#f8fafc" />
+
+      {/* Warm professor face */}
+      <rect x="10" y="9" width="10" height="11" fill="#f2c69c" />
+      <rect x="11" y="19" width="8" height="1" fill="#dda87e" />
+      {/* Silver forehead tufts */}
+      <rect x="10" y="8" width="10" height="2" fill="#cbd5e1" />
+      <rect x="11" y="9" width="2" height="1" fill="#e2e8f0" />
+      <rect x="17" y="9" width="2" height="1" fill="#e2e8f0" />
+
+      {/* Bushy silver eyebrows */}
+      <rect x="11" y="11" width="3" height="1" fill="#94a3b8" />
+      <rect x="16" y="11" width="3" height="1" fill="#94a3b8" />
+
+      {/* Wire-rimmed spectacles & warm eyes */}
+      <rect x="10" y="12" width="4" height="4" fill="#334155" />
+      <rect x="16" y="12" width="4" height="4" fill="#334155" />
+      <rect x="14" y="13" width="2" height="1" fill="#334155" />
+      <rect x="11" y="13" width="2" height="2" fill="#e0f2fe" />
+      <rect x="17" y="13" width="2" height="2" fill="#e0f2fe" />
+      <rect x="12" y="13" width="1" height="2" fill="#1b202b" />
+      <rect x="17" y="13" width="1" height="2" fill="#1b202b" />
+
+      {/* Distinguished silver mustache & warm welcoming smile */}
+      <rect x="12" y="16" width="6" height="2" fill="#cbd5e1" />
+      <rect x="13" y="16" width="4" height="1" fill="#f8fafc" />
+      <rect x="13" y="18" width="4" height="1" fill="#9e4d3b" />
+
+      {/* Iconic Wooden Chess Rook held up on the right! */}
+      <rect x="23" y="14" width="7" height="12" fill="#1b202b" />
+      {/* Rook battlements */}
+      <rect x="24" y="15" width="1" height="2" fill="#fde68a" />
+      <rect x="26" y="15" width="1" height="2" fill="#fde68a" />
+      <rect x="28" y="15" width="1" height="2" fill="#fde68a" />
+      <rect x="24" y="17" width="5" height="1" fill="#eab308" />
+      {/* Rook tower & base */}
+      <rect x="25" y="18" width="3" height="5" fill="#f5c76b" />
+      <rect x="25" y="18" width="1" height="5" fill="#fef08a" />
+      <rect x="24" y="23" width="5" height="2" fill="#d97706" />
+      {/* Hand holding rook base */}
+      <rect x="23" y="25" width="6" height="3" fill="#1b202b" />
+      <rect x="24" y="26" width="4" height="2" fill="#f2c69c" />
+    </svg>
+  );
+};
+
+/**
  * Handcrafted 24x24 Chessoto-themed pixel-art inventory item icons.
  * Drawn directly in SVG pixel geometry with crisp dark outlines and Chessoto motifs.
  */

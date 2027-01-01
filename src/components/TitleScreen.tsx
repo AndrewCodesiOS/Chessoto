@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { DifficultyBandId, Gender, SaveState } from '../game/types';
 import { DIFFICULTY_BANDS, GAME_TITLE } from '../game/rating';
-import { ChessotoPlayerPortrait } from './ChessotoArt';
+import { ChessotoItemArt, ChessotoPlayerPortrait, ProfessorRookPortrait } from './ChessotoArt';
 import { PWAInstallButton } from './PWAInstallButton';
 import { sound } from '../game/audio';
 
@@ -15,6 +15,30 @@ interface TitleScreenProps {
     workingTitle: string;
   }) => void;
 }
+
+type IntroStage =
+  | 'welcome'
+  | 'catalogue'
+  | 'catalogue_invite'
+  | 'gender'
+  | 'name'
+  | 'difficulty'
+  | 'outro';
+
+const INTRO_STAGES: IntroStage[] = [
+  'welcome',
+  'catalogue',
+  'catalogue_invite',
+  'gender',
+  'name',
+  'difficulty',
+  'outro',
+];
+
+const QUICK_NAMES: Record<Gender, string[]> = {
+  boy: ['Alex', 'Leo', 'Sam', 'Kai'],
+  girl: ['Maya', 'Chloe', 'Alex', 'Zoe'],
+};
 
 /**
  * Handmade 90s pixel-art scenic vista of the Chessoto region:
@@ -207,19 +231,349 @@ const TitlePanoramaCanvas: React.FC = () => {
   );
 };
 
-
-
 export const TitleScreen: React.FC<TitleScreenProps> = ({
   existingSave,
   onContinue,
   onStartNewGame,
 }) => {
-  const [step, setStep] = useState<'title' | 'register'>('title');
+  const [step, setStep] = useState<'title' | 'intro'>('title');
+  const [introIdx, setIntroIdx] = useState(0);
   const [playerName, setPlayerName] = useState('Alex');
   const [gender, setGender] = useState<Gender>('boy');
   const [difficulty, setDifficulty] = useState<DifficultyBandId>(1);
 
+  const stage: IntroStage = INTRO_STAGES[introIdx] ?? 'welcome';
+  const cleanName = playerName.trim() || 'Alex';
   const selectedBand = DIFFICULTY_BANDS.find((b) => b.id === difficulty) ?? DIFFICULTY_BANDS[0];
+
+  const handleLaunch = () => {
+    sound.playVictory();
+    onStartNewGame({
+      playerName: cleanName,
+      gender,
+      difficulty,
+      workingTitle: GAME_TITLE,
+    });
+  };
+
+  const handleAdvanceIntro = () => {
+    if (stage === 'outro') {
+      handleLaunch();
+      return;
+    }
+    sound.playDialogueBlip();
+    setIntroIdx((i) => Math.min(INTRO_STAGES.length - 1, i + 1));
+  };
+
+  const handleBackIntro = () => {
+    sound.playDialogueBlip();
+    if (introIdx <= 0) {
+      setStep('title');
+    } else {
+      setIntroIdx((i) => Math.max(0, i - 1));
+    }
+  };
+
+  // Allow Enter / Space to advance Prof. Rook's dialogue just like a classic handheld RPG
+  useEffect(() => {
+    if (step !== 'intro' || stage === 'name') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleAdvanceIntro();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [step, stage, introIdx, playerName, gender, difficulty]);
+
+  const dialogueCopy: Record<IntroStage, string> = {
+    welcome: `Hello there! Welcome to the world of ${GAME_TITLE}! My name is ROOK—people affectionately call me the Chess Professor!`,
+    catalogue: `This region is home to players of every style, from neighborhood club kids to grandmasters. My life's work is to catalogue every great chess game played across ${GAME_TITLE}!`,
+    catalogue_invite: `Every bold opening, sharp tactic, and hard-fought endgame belongs in our Grand Chess Archive—and I need young players like you to travel the region and help record them!`,
+    gender: `Now, tell me a little about yourself! Are you a boy, or are you a girl?`,
+    name: `Right! And what is your name, young challenger?`,
+    difficulty: `Wonderful to meet you, ${cleanName}! Before you head out, how much chess experience do you already have?`,
+    outro: `${cleanName}! Your very own chess journey across ${GAME_TITLE} is about to unfold! Play great games, earn all 8 Badges, and help fill the Grand Archive—see you at my Study Hall!`,
+  };
+
+  if (step === 'intro') {
+    const isDialogueOnly =
+      stage === 'welcome' || stage === 'catalogue' || stage === 'catalogue_invite';
+
+    return (
+      <div className="relative h-dvh w-screen overflow-hidden flex flex-col bg-gradient-to-b from-[#1a3347] via-[#274e5e] to-[#1b2e33] select-none">
+        {/* Subtle studio pixel grid & warm top vignette */}
+        <div
+          className="pointer-events-none fixed inset-0 opacity-15"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        />
+
+        {/* Compact Top Bar: Step Dots + Back to Title */}
+        <header className="relative z-10 flex items-center justify-between px-3 py-2 shrink-0">
+          <button
+            type="button"
+            onClick={handleBackIntro}
+            className="rpg-btn px-2.5 py-1 font-display text-[10px] sm:text-xs cursor-pointer"
+          >
+            ◀ {introIdx === 0 ? 'TITLE' : 'BACK'}
+          </button>
+
+          <div className="flex items-center gap-1.5" aria-label={`Intro step ${introIdx + 1} of ${INTRO_STAGES.length}`}>
+            {INTRO_STAGES.map((s, idx) => (
+              <span
+                key={s}
+                className={`h-2 transition-all border border-[#141d26] ${
+                  idx === introIdx
+                    ? 'w-4 bg-[#f5c76b]'
+                    : idx < introIdx
+                      ? 'w-2 bg-[#6ee7b7]'
+                      : 'w-2 bg-[#3d5a6c]'
+                }`}
+              />
+            ))}
+          </div>
+
+          <span className="font-display text-[9px] sm:text-[10px] text-[#cfe4eb] tracking-wider">
+            PROF. ROOK
+          </span>
+        </header>
+
+        {/* Main Studio Stage (Zero-Scroll, adapts cleanly to 9:16 portrait & landscape) */}
+        <main className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-between px-3 pb-3 pt-1 max-w-xl w-full mx-auto gap-2">
+          {/* Upper Spotlight Stage */}
+          <div className="flex-1 min-h-0 w-full flex flex-col items-center justify-center">
+            {stage === 'welcome' && (
+              <div className="relative flex flex-col items-center">
+                <div className="w-32 h-32 sm:w-40 sm:h-40 border-4 border-[#1b202b] bg-[#e6efe9] shadow-[0_8px_0_rgba(0,0,0,0.35)] overflow-hidden">
+                  <ProfessorRookPortrait className="w-full h-full block" />
+                </div>
+                <div className="w-40 sm:w-48 h-4 -mt-2 rounded-full bg-black/30 blur-[1px]" />
+              </div>
+            )}
+
+            {(stage === 'catalogue' || stage === 'catalogue_invite') && (
+              <div className="relative flex flex-col items-center">
+                <div className="flex items-end justify-center gap-3 sm:gap-5">
+                  <div className="w-28 h-28 sm:w-36 sm:h-36 border-4 border-[#1b202b] bg-[#e6efe9] shadow-[0_8px_0_rgba(0,0,0,0.35)] overflow-hidden">
+                    <ProfessorRookPortrait className="w-full h-full block" />
+                  </div>
+                  <div className="flex flex-col items-center gap-1 pb-1">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 border-3 border-[#f5c76b] bg-[#1e2d3d] p-1.5 shadow-[0_6px_0_rgba(0,0,0,0.35)] flex items-center justify-center">
+                      <ChessotoItemArt
+                        itemId={stage === 'catalogue' ? 'pocket_chess_set' : 'endgame_book'}
+                        className="w-full h-full"
+                      />
+                    </div>
+                    <span className="font-display text-[8px] sm:text-[9px] text-[#f5c76b] tracking-wider bg-[#14202b]/85 px-1.5 py-0.5 border border-[#f5c76b]/60">
+                      {stage === 'catalogue' ? 'GAME ARCHIVE' : 'CHESS LEDGER'}
+                    </span>
+                  </div>
+                </div>
+                <div className="w-52 sm:w-64 h-4 -mt-1 rounded-full bg-black/30 blur-[1px]" />
+              </div>
+            )}
+
+            {stage === 'gender' && (
+              <div className="w-full max-w-sm grid grid-cols-2 gap-3 sm:gap-4">
+                {(['boy', 'girl'] as const).map((g) => {
+                  const selected = gender === g;
+                  return (
+                    <button
+                      key={g}
+                      type="button"
+                      onClick={() => {
+                        sound.playDialogueBlip();
+                        setGender(g);
+                        if (
+                          (g === 'girl' && playerName === 'Alex') ||
+                          (g === 'boy' && playerName === 'Maya')
+                        ) {
+                          setPlayerName(g === 'girl' ? 'Maya' : 'Alex');
+                        }
+                      }}
+                      className={`p-2 sm:p-3 flex flex-col items-center gap-1.5 cursor-pointer transition-transform ${
+                        selected
+                          ? 'rpg-btn-primary scale-[1.03] ring-2 ring-[#fff6dc]'
+                          : 'rpg-btn opacity-90'
+                      }`}
+                    >
+                      <div className="w-24 h-24 sm:w-28 sm:h-28 border-3 border-[#1b202b] bg-[#e9f0f8] overflow-hidden">
+                        <ChessotoPlayerPortrait gender={g} className="w-full h-full block" />
+                      </div>
+                      <span className="font-display text-xs sm:text-sm uppercase tracking-wide">
+                        {selected ? '▶ ' : ''}
+                        {g}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {stage === 'name' && (
+              <div className="w-full max-w-md flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 border-4 border-[#1b202b] bg-[#e9f0f8] shadow-[0_6px_0_rgba(0,0,0,0.35)] overflow-hidden">
+                  <ChessotoPlayerPortrait gender={gender} className="w-full h-full block" />
+                </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleAdvanceIntro();
+                  }}
+                  className="w-full rpg-parchment p-2 sm:p-2.5 space-y-1.5"
+                >
+                  <label
+                    htmlFor="intro-hero-name"
+                    className="block font-display text-[10px] sm:text-xs text-[#4a3019]"
+                  >
+                    ENTER YOUR NAME
+                  </label>
+                  <input
+                    id="intro-hero-name"
+                    type="text"
+                    maxLength={14}
+                    value={playerName}
+                    onChange={(e) => setPlayerName(e.target.value)}
+                    placeholder="Alex"
+                    className="w-full rpg-win95-inset px-2.5 py-1 text-base font-bold text-[#1f160d] focus:outline-none"
+                  />
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    {QUICK_NAMES[gender].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => {
+                          sound.playDialogueBlip();
+                          setPlayerName(preset);
+                        }}
+                        className={`px-2 py-0.5 text-xs font-semibold cursor-pointer ${
+                          playerName === preset ? 'rpg-btn-primary' : 'rpg-btn'
+                        }`}
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                  </div>
+                </form>
+              </div>
+            )}
+
+            {stage === 'difficulty' && (
+              <div className="w-full max-w-md rpg-parchment p-2 sm:p-2.5 space-y-1">
+                <div className="flex items-center justify-between gap-2 border-b-2 border-[#c9a66b] pb-1">
+                  <span className="font-display text-[9px] sm:text-[11px] text-[#4a3019]">
+                    EXPERIENCE LEVEL
+                  </span>
+                  <span className="font-mono-nums text-sm sm:text-base font-bold text-[#7c3d12]">
+                    {selectedBand.rangeLabel}
+                  </span>
+                </div>
+
+                <div className="rpg-win95-inset p-1 max-h-28 sm:max-h-36 overflow-y-auto space-y-0.5">
+                  {DIFFICULTY_BANDS.map((b) => {
+                    const active = difficulty === b.id;
+                    return (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() => {
+                          sound.playDialogueBlip();
+                          setDifficulty(b.id);
+                        }}
+                        className={`w-full px-2 py-1 text-left flex items-center justify-between text-xs sm:text-sm cursor-pointer ${
+                          active
+                            ? 'bg-[#2a4a78] text-[#fff8e6] font-bold'
+                            : 'hover:bg-[#dfd5bc] text-[#2a1d11]'
+                        }`}
+                      >
+                        <span className="truncate">
+                          {active ? '▶ ' : '   '}
+                          {b.label}
+                        </span>
+                        <span className="font-mono-nums text-xs sm:text-sm leading-none shrink-0 ml-2">
+                          {b.rangeLabel}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <p className="text-[11px] sm:text-xs text-[#523820] leading-tight">
+                  {selectedBand.description}
+                </p>
+              </div>
+            )}
+
+            {stage === 'outro' && (
+              <div className="relative flex flex-col items-center">
+                <div className="flex items-end justify-center gap-3 sm:gap-5">
+                  <div className="w-28 h-28 sm:w-36 sm:h-36 border-4 border-[#1b202b] bg-[#e6efe9] shadow-[0_8px_0_rgba(0,0,0,0.35)] overflow-hidden">
+                    <ProfessorRookPortrait className="w-full h-full block" />
+                  </div>
+                  <div className="w-24 h-24 sm:w-32 sm:h-32 border-4 border-[#f5c76b] bg-[#e9f0f8] shadow-[0_8px_0_rgba(0,0,0,0.35)] overflow-hidden">
+                    <ChessotoPlayerPortrait gender={gender} className="w-full h-full block" />
+                  </div>
+                </div>
+                <div className="w-56 sm:w-72 h-4 -mt-1 rounded-full bg-black/30 blur-[1px]" />
+              </div>
+            )}
+          </div>
+
+          {/* Classic Handheld RPG Dialogue Box */}
+          <div
+            onClick={isDialogueOnly ? handleAdvanceIntro : undefined}
+            className={`w-full rpg-parchment p-3 sm:p-4 space-y-2.5 shrink-0 ${
+              isDialogueOnly ? 'cursor-pointer' : ''
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-block bg-[#26415c] text-[#fff6dc] border-2 border-[#162738] px-2 py-0.5 font-display text-[10px] sm:text-xs tracking-wider">
+                PROF. ROOK
+              </span>
+              {isDialogueOnly && (
+                <span className="font-display text-[9px] text-[#7c5329] animate-pulse">
+                  TAP TO CONTINUE ▼
+                </span>
+              )}
+            </div>
+
+            <p className="text-xs sm:text-sm font-medium text-[#24160c] leading-relaxed min-h-[3.2rem] sm:min-h-[3.5rem]">
+              {dialogueCopy[stage]}
+            </p>
+
+            <div className="flex items-center justify-end gap-2 pt-1 border-t border-[#c9a66b]">
+              {stage === 'outro' ? (
+                <button
+                  type="button"
+                  onClick={handleLaunch}
+                  className="w-full rpg-btn-green py-2.5 px-4 font-display text-xs sm:text-sm cursor-pointer"
+                >
+                  ▶ BEGIN ADVENTURE
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleAdvanceIntro();
+                  }}
+                  className="rpg-btn-primary px-4 py-1.5 font-display text-xs sm:text-sm cursor-pointer"
+                >
+                  NEXT ▶
+                </button>
+              )}
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="relative h-dvh w-screen bg-[#243d32] overflow-hidden flex flex-col">
@@ -233,13 +587,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       <main className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center px-2.5 sm:px-3 py-2 sm:py-4 gap-2.5 sm:gap-4">
         {/* Handcrafted 90s Embossed Pixel Emblem */}
         <div className="text-center select-none shrink-0">
-          <div
-            className={`inline-block rpg-wood-panel ${
-              step === 'register'
-                ? 'px-4 py-1.5 sm:px-7 sm:py-2.5'
-                : 'px-5 py-2.5 sm:px-8 sm:py-3.5'
-            }`}
-          >
+          <div className="inline-block rpg-wood-panel px-5 py-2.5 sm:px-8 sm:py-3.5">
             <div className="flex items-center justify-center gap-2 mb-0.5">
               <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#f5c76b] border border-[#2b1a0e] inline-block" />
               <span className="font-display text-[9px] sm:text-xs tracking-[0.2em] text-[#f5c76b]">
@@ -250,10 +598,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             <h1
               className="font-display font-bold tracking-wider text-[#fff6dc] leading-none"
               style={{
-                fontSize:
-                  step === 'register'
-                    ? 'clamp(1.45rem, 4.4vw, 2.8rem)'
-                    : 'clamp(1.85rem, 5vw, 3.4rem)',
+                fontSize: 'clamp(1.85rem, 5vw, 3.4rem)',
                 textShadow: '3px 3px 0 #1e120a, -2px -2px 0 #8c5319',
               }}
             >
@@ -263,188 +608,55 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
 
         {/* Classic 90s RPG Command Menu */}
-        {step === 'title' ? (
-          <div className="w-full max-w-md rpg-parchment p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
-            <div className="border-b-2 border-[#c9a66b] pb-2 text-center">
-              <p className="text-sm sm:text-base font-semibold text-[#3b2414]">
-                Welcome to the Region of {GAME_TITLE}
-              </p>
-            </div>
+        <div className="w-full max-w-md rpg-parchment p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
+          <div className="border-b-2 border-[#c9a66b] pb-2 text-center">
+            <p className="text-sm sm:text-base font-semibold text-[#3b2414]">
+              Welcome to the Region of {GAME_TITLE}
+            </p>
+          </div>
 
-            <div className="space-y-2">
-              {existingSave && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    sound.playPickup();
-                    onContinue();
-                  }}
-                  className="w-full rpg-btn-green px-3.5 sm:px-4 py-2.5 text-left flex items-center justify-between gap-2 cursor-pointer"
-                >
-                  <span className="font-display text-xs sm:text-sm flex items-center gap-2">
-                    <span>▶</span>
-                    <span>CONTINUE GAME</span>
-                  </span>
-                  <span className="font-mono-nums text-sm sm:text-base leading-none truncate">
-                    {existingSave.playerName} · RTG {existingSave.rating}
-                  </span>
-                </button>
-              )}
-
+          <div className="space-y-2">
+            {existingSave && (
               <button
                 type="button"
                 onClick={() => {
-                  sound.playDialogueBlip();
-                  setStep('register');
+                  sound.playPickup();
+                  onContinue();
                 }}
-                className="w-full rpg-btn-primary px-3.5 sm:px-4 py-2.5 text-left flex items-center justify-between cursor-pointer"
+                className="w-full rpg-btn-green px-3.5 sm:px-4 py-2.5 text-left flex items-center justify-between gap-2 cursor-pointer"
               >
                 <span className="font-display text-xs sm:text-sm flex items-center gap-2">
                   <span>▶</span>
-                  <span>NEW ADVENTURE</span>
+                  <span>CONTINUE GAME</span>
+                </span>
+                <span className="font-mono-nums text-sm sm:text-base leading-none truncate">
+                  {existingSave.playerName} · RTG {existingSave.rating}
                 </span>
               </button>
-
-              <PWAInstallButton variant="title" />
-            </div>
-
-            <div className="pt-1.5 border-t-2 border-[#c9a66b] text-center text-[11px] sm:text-xs text-[#5e4126] leading-snug">
-              D-Pad / WASD: Walk · A: Talk · B: Run · START: Menu · SELECT: Map
-            </div>
-          </div>
-        ) : (
-          /* Classic RPG New Player Registration Ledger */
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              sound.playVictory();
-              onStartNewGame({
-                playerName,
-                gender,
-                difficulty,
-                workingTitle: GAME_TITLE,
-              });
-            }}
-            className="w-full max-w-xl rpg-parchment p-2.5 sm:p-4 space-y-2 sm:space-y-3 max-h-full overflow-y-auto"
-          >
-            <div className="flex items-center justify-between border-b-2 border-[#b59259] pb-1">
-              <h2 className="font-display text-[11px] sm:text-sm font-bold text-[#2b1a0e]">
-                CHESSOTO PLAYER LICENSE
-              </h2>
-              <button
-                type="button"
-                onClick={() => setStep('title')}
-                className="rpg-btn px-2 py-0.5 font-display text-[10px] cursor-pointer"
-              >
-                BACK
-              </button>
-            </div>
-
-            {/* Boy / Girl Pixel Sprite Selection + Name side-by-side even on narrow phones */}
-            <div className="grid grid-cols-2 gap-2 sm:gap-3 items-start">
-              <div className="space-y-1">
-                <div className="font-display text-[9px] sm:text-[11px] text-[#4a3019]">
-                  1. HERO (AGE 10)
-                </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {(['boy', 'girl'] as const).map((g) => (
-                    <button
-                      key={g}
-                      type="button"
-                      onClick={() => {
-                        sound.playDialogueBlip();
-                        setGender(g);
-                      }}
-                      className={`p-1 sm:p-1.5 text-center cursor-pointer transition-colors ${
-                        gender === g ? 'rpg-btn-primary' : 'rpg-btn'
-                      }`}
-                    >
-                      <div className="w-11 h-11 sm:w-14 sm:h-14 mx-auto border-2 border-[#2b3548] bg-[#e9f0f8] overflow-hidden">
-                        <ChessotoPlayerPortrait gender={g} className="w-full h-full block" />
-                      </div>
-                      <div className="font-display text-[9px] sm:text-[11px] mt-0.5 uppercase">
-                        {g}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Character Name */}
-              <div className="space-y-1">
-                <label
-                  htmlFor="hero-name"
-                  className="block font-display text-[9px] sm:text-[11px] text-[#4a3019]"
-                >
-                  2. YOUR NAME
-                </label>
-                <input
-                  id="hero-name"
-                  type="text"
-                  maxLength={14}
-                  value={playerName}
-                  onChange={(e) => setPlayerName(e.target.value)}
-                  className="w-full rpg-win95-inset px-2 py-1 sm:px-2.5 sm:py-1.5 text-sm sm:text-base font-semibold text-[#1f160d] focus:outline-none"
-                />
-                <p className="text-[10px] sm:text-xs text-[#5f4328] leading-tight">
-                  Board Town · Home with Mom, Dad &amp; Fischer.
-                </p>
-              </div>
-            </div>
-
-            {/* 7-Band Starting Difficulty Selection */}
-            <div className="space-y-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-[9px] sm:text-[11px] text-[#4a3019]">
-                  3. STARTING RATING BAND
-                </span>
-                <span className="font-mono-nums text-sm sm:text-lg font-bold text-[#7c3d12]">
-                  {selectedBand.rangeLabel}
-                </span>
-              </div>
-
-              <div className="rpg-win95-inset p-1 max-h-24 sm:max-h-32 overflow-y-auto space-y-0.5">
-                {DIFFICULTY_BANDS.map((b) => {
-                  const active = difficulty === b.id;
-                  return (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() => {
-                        sound.playDialogueBlip();
-                        setDifficulty(b.id);
-                      }}
-                      className={`w-full px-2 py-1 text-left flex items-center justify-between text-xs sm:text-sm cursor-pointer ${
-                        active
-                          ? 'bg-[#2a4a78] text-[#fff8e6] font-bold'
-                          : 'hover:bg-[#dfd5bc] text-[#2a1d11]'
-                      }`}
-                    >
-                      <span className="truncate">
-                        {active ? '▶ ' : '   '}
-                        {b.label}
-                      </span>
-                      <span className="font-mono-nums text-sm sm:text-base leading-none shrink-0 ml-2">
-                        {b.rangeLabel}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <p className="text-[11px] sm:text-xs text-[#523820] leading-tight">
-                {selectedBand.description}
-              </p>
-            </div>
+            )}
 
             <button
-              type="submit"
-              className="w-full rpg-btn-green py-2 sm:py-2.5 px-3 font-display text-[11px] sm:text-sm cursor-pointer"
+              type="button"
+              onClick={() => {
+                sound.playDialogueBlip();
+                setIntroIdx(0);
+                setStep('intro');
+              }}
+              className="w-full rpg-btn-primary px-3.5 sm:px-4 py-2.5 text-left flex items-center justify-between cursor-pointer"
             >
-              ▶ BEGIN 10TH BIRTHDAY IN BOARD TOWN
+              <span className="font-display text-xs sm:text-sm flex items-center gap-2">
+                <span>▶</span>
+                <span>NEW ADVENTURE</span>
+              </span>
             </button>
-          </form>
-        )}
+
+            <PWAInstallButton variant="title" />
+          </div>
+
+          <div className="pt-1.5 border-t-2 border-[#c9a66b] text-center text-[11px] sm:text-xs text-[#5e4126] leading-snug">
+            D-Pad / WASD: Walk · A: Talk · B: Run · START: Menu · SELECT: Map
+          </div>
+        </div>
       </main>
     </div>
   );
