@@ -41,9 +41,10 @@ const QUICK_NAMES: Record<Gender, string[]> = {
 };
 
 /**
- * Handmade 90s pixel-art scenic vista of the Chessoto region:
- * drifting clouds, distant Rook Citadel on the peaks, Board Town cottages with chimney smoke,
- * swaying wheat hills, and a winding checkered stone road.
+ * Handmade 90s/GBA pixel-art scenic vista of the Chessoto region:
+ * golden-hour dithered sky, layered clouds, snow-capped peaks with the Rook Citadel &
+ * fluttering pennant framed cleanly on the left ridge, shimmering valley river,
+ * cozy cottages with glowing windows, wildflowers, and a winding checkered stone road.
  */
 const TitlePanoramaCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -63,122 +64,209 @@ const TitlePanoramaCanvas: React.FC = () => {
     let frame = 0;
     let animId = 0;
 
+    // Precomputed decorative wildflowers and sunlit motes for deterministic crispness
+    const flowers: Array<[number, number, string]> = [
+      [14, 152, '#fde047'],
+      [28, 160, '#f87171'],
+      [40, 155, '#ffffff'],
+      [68, 164, '#fde047'],
+      [96, 158, '#f87171'],
+      [112, 166, '#ffffff'],
+      [208, 162, '#fde047'],
+      [226, 156, '#ffffff'],
+      [246, 165, '#f87171'],
+      [272, 158, '#fde047'],
+      [294, 163, '#ffffff'],
+      [306, 152, '#f87171'],
+    ];
+
     const px = (x: number, y: number, w: number, h: number, color: string) => {
       ctx.fillStyle = color;
       ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
     };
 
     const drawCloud = (x: number, y: number, scale: number) => {
-      px(x + 4 * scale, y, 16 * scale, 5 * scale, '#f8f3e3');
-      px(x, y + 3 * scale, 24 * scale, 5 * scale, '#f8f3e3');
-      px(x + 2 * scale, y + 7 * scale, 20 * scale, 2 * scale, '#dce7ec');
+      // Soft golden sunlit top & cool sky shadow base
+      px(x + 6 * scale, y, 12 * scale, 3 * scale, '#fffaf0');
+      px(x + 3 * scale, y + 2 * scale, 18 * scale, 4 * scale, '#f8f2e2');
+      px(x, y + 4 * scale, 24 * scale, 4 * scale, '#f2e8d4');
+      px(x + 2 * scale, y + 7 * scale, 20 * scale, 2 * scale, '#c7d9e6');
     };
 
-    const drawCottage = (x: number, y: number, roofColor: string, tick: number) => {
-      // Chimney & rising pixel smoke puffs
+    const drawCottage = (x: number, y: number, roofColor: string, roofHi: string, tick: number) => {
+      // Chimney & gently rising pixel smoke puffs
       px(x + 17, y - 5, 4, 8, '#7a5140');
-      const puff1 = (tick * 0.15) % 14;
-      const puff2 = ((tick * 0.15) + 7) % 14;
-      px(x + 18 + Math.sin(tick * 0.05) * 2, y - 8 - puff1, 3, 3, 'rgba(245,242,232,0.75)');
-      px(x + 19 - Math.sin(tick * 0.05) * 1.5, y - 9 - puff2, 2, 2, 'rgba(245,242,232,0.55)');
+      px(x + 16, y - 6, 6, 2, '#5a392b');
+      const puff1 = (tick * 0.12) % 16;
+      const puff2 = ((tick * 0.12) + 8) % 16;
+      px(x + 18 + Math.sin(tick * 0.04) * 2, y - 9 - puff1, 3, 3, 'rgba(255,250,240,0.72)');
+      px(x + 19 - Math.sin(tick * 0.04) * 1.5, y - 10 - puff2, 2, 2, 'rgba(255,250,240,0.48)');
 
-      // Pitched shingle roof
+      // Pitched shingle roof with highlight ridge
       px(x - 2, y + 4, 28, 4, roofColor);
       px(x, y + 1, 24, 4, roofColor);
       px(x + 3, y - 2, 18, 4, roofColor);
-      px(x + 3, y - 2, 18, 1, '#e68c73');
+      px(x + 3, y - 2, 18, 1, roofHi);
+      px(x - 2, y + 7, 28, 1, '#3b2416');
 
-      // Cottage wall
-      px(x + 1, y + 8, 22, 13, '#efe1c2');
-      px(x + 1, y + 19, 22, 2, '#bda886');
-      // Timber trim
+      // Cottage wall & timber framing
+      px(x + 1, y + 8, 22, 13, '#f3e5c8');
+      px(x + 1, y + 19, 22, 2, '#bfa882');
       px(x + 1, y + 8, 2, 13, '#6b4528');
       px(x + 21, y + 8, 2, 13, '#6b4528');
-      // Door
+      // Cozy door
       px(x + 9, y + 13, 6, 8, '#5a361e');
       px(x + 13, y + 17, 1, 1, '#f5c75c');
-      // Cozy windows
+      // Warm glowing windows
       px(x + 4, y + 11, 4, 4, '#543520');
-      px(x + 5, y + 12, 2, 2, '#ffe182');
+      px(x + 5, y + 12, 2, 2, '#ffe588');
       px(x + 16, y + 11, 4, 4, '#543520');
-      px(x + 17, y + 12, 2, 2, '#ffe182');
+      px(x + 17, y + 12, 2, 2, '#ffe588');
     };
 
     const drawPine = (x: number, y: number) => {
-      px(x + 4, y + 11, 3, 5, '#5b3920');
-      px(x + 1, y + 7, 9, 5, '#225933');
-      px(x + 2, y + 4, 7, 4, '#2f7541');
-      px(x + 4, y + 1, 3, 4, '#479453');
+      px(x + 4, y + 12, 3, 4, '#5b3920');
+      px(x + 1, y + 8, 9, 5, '#1e522e');
+      px(x + 2, y + 5, 7, 4, '#2b6f3d');
+      px(x + 3, y + 2, 5, 4, '#3d8c4b');
+      px(x + 4, y, 3, 3, '#58a85c');
+    };
+
+    const drawRookCitadel = (cx: number, baseY: number, tick: number) => {
+      // Stone cliff foundation
+      px(cx - 14, baseY + 18, 28, 8, '#596b78');
+      px(cx - 12, baseY + 18, 24, 2, '#8fa3b0');
+
+      // Main Rook keep body (two-tone sunlit left, shaded right)
+      px(cx - 11, baseY, 22, 20, '#cfd9e0');
+      px(cx + 2, baseY, 9, 20, '#9eb0bd');
+      px(cx - 11, baseY, 2, 20, '#eef4f7');
+
+      // Carved stone battlements (classic Chess Rook crown)
+      px(cx - 13, baseY - 5, 26, 6, '#dbe4ea');
+      px(cx + 3, baseY - 5, 10, 6, '#a9bac7');
+      px(cx - 13, baseY - 9, 6, 5, '#eef4f7');
+      px(cx - 3, baseY - 9, 6, 5, '#eef4f7');
+      px(cx + 7, baseY - 9, 6, 5, '#c5d2dc');
+      px(cx - 13, baseY - 9, 6, 1, '#ffffff');
+      px(cx - 3, baseY - 9, 6, 1, '#ffffff');
+
+      // Arched lancet windows with warm golden lantern glow
+      px(cx - 6, baseY + 4, 3, 6, '#364a57');
+      px(cx - 5, baseY + 6, 1, 3, '#fde047');
+      px(cx + 3, baseY + 4, 3, 6, '#364a57');
+      px(cx + 4, baseY + 6, 1, 3, '#fde047');
+
+      // Tall flagpole & proud waving crimson-and-gold pennant (fully clear in open left sky!)
+      px(cx, baseY - 24, 2, 16, '#3b281a');
+      px(cx, baseY - 25, 2, 2, '#facc15');
+      const w1 = Math.round(Math.sin(tick * 0.11));
+      const w2 = Math.round(Math.sin(tick * 0.11 - 1.1));
+      // Segment 1 (near pole)
+      px(cx + 2, baseY - 24, 4, 6, '#d9382e');
+      px(cx + 2, baseY - 22, 4, 2, '#facc15');
+      // Segment 2 (mid wave)
+      px(cx + 6, baseY - 24 + w1, 5, 5, '#e0483e');
+      px(cx + 6, baseY - 22 + w1, 5, 1, '#fde047');
+      // Segment 3 (swallowtail tip)
+      px(cx + 11, baseY - 23 + w2, 4, 3, '#b8251d');
     };
 
     const render = () => {
       frame++;
       ctx.imageSmoothingEnabled = false;
 
-      // Banded 90s pixel sky gradient (classic dither-feel horizontal bands)
-      px(0, 0, W, 24, '#3d7bb8');
-      px(0, 24, W, 22, '#5192cc');
-      px(0, 46, W, 22, '#73b1de');
-      px(0, 68, W, 20, '#9fcde8');
-      px(0, 88, W, 16, '#cde3e6');
-      px(0, 104, W, 14, '#f3dfbe');
+      // Rich banded golden-hour pixel sky gradient
+      px(0, 0, W, 20, '#2e6aa6');
+      px(0, 20, W, 20, '#4182bf');
+      px(0, 40, W, 20, '#5ea1d6');
+      px(0, 60, W, 18, '#87bfe4');
+      px(0, 78, W, 16, '#b8dce8');
+      px(0, 94, W, 14, '#e7e4cf');
+      px(0, 108, W, 12, '#f6d8a6');
 
-      // Warm sun disk
-      px(262, 18, 18, 18, '#fde68a');
-      px(265, 21, 12, 12, '#fff9db');
+      // Warm golden sun & subtle concentric halo in open upper-right sky
+      px(252, 10, 34, 34, 'rgba(254, 240, 138, 0.16)');
+      px(257, 15, 24, 24, 'rgba(254, 240, 138, 0.28)');
+      px(261, 19, 16, 16, '#fde68a');
+      px(264, 22, 10, 10, '#fffbeb');
 
-      // Drifting pixel clouds
-      drawCloud(((frame * 0.14) % (W + 60)) - 40, 16, 1);
-      drawCloud(((frame * 0.09 + 130) % (W + 60)) - 40, 32, 1.3);
-      drawCloud(((frame * 0.12 + 240) % (W + 60)) - 40, 22, 0.9);
+      // Multi-speed parallax pixel clouds
+      drawCloud(((frame * 0.13) % (W + 70)) - 45, 12, 1.0);
+      drawCloud(((frame * 0.08 + 145) % (W + 70)) - 45, 28, 1.25);
+      drawCloud(((frame * 0.11 + 255) % (W + 70)) - 45, 18, 0.85);
 
-      // Distant mountains & Championship Rook Citadel silhouette on the horizon
+      // Far misty blue-slate mountain range
       for (let i = 0; i < W; i++) {
-        const mh =
-          Math.sin(i * 0.022) * 14 + Math.cos(i * 0.05) * 6 + 96;
-        px(i, mh, 1, H - mh, '#5b7c87');
+        const farH =
+          Math.sin(i * 0.02 + 0.5) * 14 + Math.cos(i * 0.045) * 6 + 92;
+        px(i, farH, 1, H - farH, '#5b7e91');
+        // Crisp snow caps on the highest peaks
+        if (farH < 79) {
+          px(i, farH, 1, Math.min(7, 81 - farH), '#eef5fa');
+        }
       }
-      // Rook Citadel atop distant central peak
-      px(148, 66, 24, 24, '#cbd5db');
-      px(146, 62, 6, 5, '#e8eef2');
-      px(157, 62, 6, 5, '#e8eef2');
-      px(168, 62, 6, 5, '#e8eef2');
-      px(153, 72, 4, 5, '#3b525c');
-      px(163, 72, 4, 5, '#3b525c');
-      // Fluttering pennant flag
-      const flagWave = Math.floor(Math.sin(frame * 0.12) * 1.5);
-      px(159, 51, 1, 12, '#3b2a1e');
-      px(160, 51, 7, 4 + flagWave * 0.3, '#d9483b');
 
-      // Midground rolling meadow hills
+      // Near mountain ridge with prominent left-flank peak for the Rook Citadel
       for (let i = 0; i < W; i++) {
-        const h1 = Math.sin(i * 0.018 + 1.2) * 10 + 114;
-        px(i, h1, 1, H - h1, '#4b8c4a');
+        const leftPeakBoost = Math.exp(-Math.pow((i - 58) / 34, 2)) * 22;
+        const rightPeakBoost = Math.exp(-Math.pow((i - 266) / 38, 2)) * 16;
+        const nearH =
+          104 - leftPeakBoost - rightPeakBoost + Math.sin(i * 0.035) * 5;
+        px(i, nearH, 1, H - nearH, i < 58 ? '#4b6d7a' : '#40606e');
+        if (nearH < 90) {
+          px(i, nearH, 1, Math.min(6, 91 - nearH), '#e3eff7');
+        }
       }
-      // Golden wheat field patches on the right hill (Pawn Valley)
-      for (let i = 205; i < 292; i += 2) {
-        const sway = Math.sin(frame * 0.08 + i * 0.2) * 1;
-        px(i + sway, 118, 2, 10, i % 4 === 0 ? '#e3b34c' : '#cc9935');
+
+      // Proud Rook Citadel & fluttering red-and-gold pennant on the open LEFT peak (x=58)!
+      // Completely clear of the centered CHESSOTO title sign on landscape!
+      drawRookCitadel(58, 66, frame);
+
+      // Midground sunlit rolling emerald hills
+      for (let i = 0; i < W; i++) {
+        const h1 = Math.sin(i * 0.017 + 1.1) * 9 + 114;
+        px(i, h1, 1, H - h1, '#468a48');
+        if (i % 9 === 0) {
+          px(i, h1 + 3, 3, 1, '#5ca858');
+        }
+      }
+
+      // Sparkling blue valley river winding peacefully from the right hills toward center-right
+      for (let row = 0; row < 26; row++) {
+        const t = row / 26;
+        const y = 115 + row;
+        const riverX = 248 - t * 44 + Math.sin(t * 3.2) * 8;
+        const riverW = 10 + t * 18;
+        px(riverX, y, riverW, 1, '#3b8fd1');
+        // Shimmering sunlight glints on the water
+        const shimmer = (Math.floor(frame * 0.08) + row * 3) % Math.max(4, Math.floor(riverW - 3));
+        if (row % 3 === 0) {
+          px(riverX + 2 + shimmer, y, 4, 1, '#b8e6ff');
+        }
       }
 
       // Foreground lush green countryside
       for (let i = 0; i < W; i++) {
-        const h2 = Math.sin(i * 0.015 + 3.4) * 7 + 132;
+        const h2 = Math.sin(i * 0.015 + 3.4) * 6 + 134;
         px(i, h2, 1, H - h2, '#5ca350');
         if (i % 7 === 0) {
-          px(i, h2 + 4, 2, 2, '#73bd62');
+          px(i, h2 + 4, 2, 2, '#74be63');
         }
       }
 
-      // Checkered stone road winding from center foreground toward the valley
-      for (let row = 0; row < 48; row++) {
-        const t = row / 48;
-        const y = 132 + row;
-        const centerX = 160 + Math.sin(t * 2.5) * 18;
-        const roadW = 14 + t * 56;
+      // Checkered stone road winding gracefully from center foreground into the valley
+      for (let row = 0; row < 46; row++) {
+        const t = row / 46;
+        const y = 134 + row;
+        const centerX = 160 + Math.sin(t * 2.4) * 16;
+        const roadW = 14 + t * 54;
         const cols = 6;
         const cellW = roadW / cols;
         const bandIdx = Math.floor(row / 6);
+        // Subtle cobblestone borders
+        px(centerX - roadW / 2 - 2, y, 2, 1, '#4f6b47');
+        px(centerX + roadW / 2, y, 2, 1, '#4f6b47');
         for (let c = 0; c < cols; c++) {
           const isLight = (bandIdx + c) % 2 === 0;
           px(
@@ -186,34 +274,48 @@ const TitlePanoramaCanvas: React.FC = () => {
             y,
             cellW + 1,
             1,
-            isLight ? '#e8dcc2' : '#7b858d'
+            isLight ? '#efe3c8' : '#7d8891'
           );
         }
       }
 
-      // Board Town cottages & pine trees
-      drawPine(18, 120);
-      drawPine(32, 124);
-      drawCottage(46, 118, '#b84737', frame);
-      drawCottage(88, 122, '#3b6d8c', frame + 25);
-      drawPine(120, 123);
+      // Cozy Board Town cottages & layered pine groves flanking the road
+      drawPine(12, 121);
+      drawPine(26, 125);
+      drawCottage(42, 119, '#b84737', '#e68c73', frame);
+      drawCottage(86, 124, '#3b6d8c', '#74a8c9', frame + 25);
+      drawPine(118, 125);
 
-      drawPine(208, 126);
-      drawCottage(228, 122, '#b84737', frame + 40);
-      drawPine(264, 125);
-      drawPine(282, 120);
-      drawPine(296, 128);
+      drawPine(204, 128);
+      drawCottage(224, 122, '#b84737', '#e68c73', frame + 40);
+      drawCottage(264, 126, '#3b6d8c', '#74a8c9', frame + 65);
+      drawPine(294, 123);
+      drawPine(306, 129);
 
-      // Tiny animated birds gliding across the sky
-      const birdX = (frame * 0.45) % (W + 40) - 20;
+      // Swaying pixel wildflowers in the foreground grass
+      for (const [fx, fy, color] of flowers) {
+        px(fx, fy, 2, 2, color);
+        px(fx, fy + 2, 1, 2, '#2d6a33');
+      }
+
+      // Gentle drifting golden sunlit motes
+      for (let m = 0; m < 6; m++) {
+        const mx = (m * 57 + frame * 0.16) % W;
+        const my = 112 + ((m * 23) % 52) + Math.sin(frame * 0.05 + m) * 4;
+        const alpha = 0.35 + 0.35 * Math.sin(frame * 0.08 + m * 2);
+        px(mx, my, 2, 2, `rgba(255, 246, 180, ${alpha.toFixed(2)})`);
+      }
+
+      // Tiny animated birds gliding high across the sky
+      const birdX = (frame * 0.42) % (W + 50) - 25;
       const wing = Math.floor(frame / 10) % 2 === 0 ? 0 : 1;
-      px(birdX, 44 + wing, 2, 1, '#263845');
-      px(birdX + 2, 45, 2, 1, '#263845');
-      px(birdX + 4, 44 + wing, 2, 1, '#263845');
+      px(birdX, 34 + wing, 2, 1, '#263845');
+      px(birdX + 2, 35, 2, 1, '#263845');
+      px(birdX + 4, 34 + wing, 2, 1, '#263845');
 
-      px(birdX - 14, 51 + (1 - wing), 2, 1, '#263845');
-      px(birdX - 12, 52, 2, 1, '#263845');
-      px(birdX - 10, 51 + (1 - wing), 2, 1, '#263845');
+      px(birdX - 15, 41 + (1 - wing), 2, 1, '#263845');
+      px(birdX - 13, 42, 2, 1, '#263845');
+      px(birdX - 11, 41 + (1 - wing), 2, 1, '#263845');
 
       animId = window.requestAnimationFrame(render);
     };
@@ -584,21 +686,45 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       </div>
 
       {/* Zero-Scroll Foreground Stage */}
-      <main className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center px-2.5 sm:px-3 py-2 sm:py-4 gap-2.5 sm:gap-4">
-        {/* Handcrafted 90s Embossed Pixel Emblem */}
+      <main className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center px-3 py-2 sm:py-3 gap-2.5 sm:gap-3.5">
+        {/* Handcrafted 90s Embossed Pixel Emblem with Golden Rook Crests */}
         <div className="text-center select-none shrink-0">
-          <div className="inline-block rpg-wood-panel px-5 py-2.5 sm:px-8 sm:py-3.5">
+          <div className="inline-block rpg-wood-panel px-5 py-2 sm:px-7 sm:py-3 shadow-[0_6px_0_rgba(14,9,5,0.65)]">
             <div className="flex items-center justify-center gap-2 mb-0.5">
-              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#f5c76b] border border-[#2b1a0e] inline-block" />
-              <span className="font-display text-[9px] sm:text-xs tracking-[0.2em] text-[#f5c76b]">
+              <svg
+                viewBox="0 0 12 12"
+                shapeRendering="crispEdges"
+                className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"
+                aria-hidden="true"
+              >
+                <rect x="2" y="1" width="2" height="2" fill="#f5c76b" />
+                <rect x="5" y="1" width="2" height="2" fill="#f5c76b" />
+                <rect x="8" y="1" width="2" height="2" fill="#f5c76b" />
+                <rect x="2" y="3" width="8" height="2" fill="#eab308" />
+                <rect x="3" y="5" width="6" height="4" fill="#f5c76b" />
+                <rect x="2" y="9" width="8" height="2" fill="#d97706" />
+              </svg>
+              <span className="font-display text-[9px] sm:text-xs tracking-[0.22em] text-[#f5c76b]">
                 CHESS RPG
               </span>
-              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#f5c76b] border border-[#2b1a0e] inline-block" />
+              <svg
+                viewBox="0 0 12 12"
+                shapeRendering="crispEdges"
+                className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"
+                aria-hidden="true"
+              >
+                <rect x="2" y="1" width="2" height="2" fill="#f5c76b" />
+                <rect x="5" y="1" width="2" height="2" fill="#f5c76b" />
+                <rect x="8" y="1" width="2" height="2" fill="#f5c76b" />
+                <rect x="2" y="3" width="8" height="2" fill="#eab308" />
+                <rect x="3" y="5" width="6" height="4" fill="#f5c76b" />
+                <rect x="2" y="9" width="8" height="2" fill="#d97706" />
+              </svg>
             </div>
             <h1
               className="font-display font-bold tracking-wider text-[#fff6dc] leading-none"
               style={{
-                fontSize: 'clamp(1.85rem, 5vw, 3.4rem)',
+                fontSize: 'clamp(1.75rem, 4.6vw, 3.1rem)',
                 textShadow: '3px 3px 0 #1e120a, -2px -2px 0 #8c5319',
               }}
             >
@@ -608,8 +734,18 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
 
         {/* Classic 90s RPG Command Menu */}
-        <div className="w-full max-w-md rpg-parchment p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
-          <div className="border-b-2 border-[#c9a66b] pb-2 text-center">
+        <div className="w-full max-w-[390px] sm:max-w-[420px] rpg-parchment p-3 sm:p-4 space-y-2.5 shadow-[0_10px_24px_rgba(0,0,0,0.45)]">
+          {/* Decorative Checkered Chess Trim Bar */}
+          <div className="flex h-1.5 w-full overflow-hidden border border-[#5a3b20]" aria-hidden="true">
+            {Array.from({ length: 24 }).map((_, idx) => (
+              <span
+                key={idx}
+                className={`flex-1 ${idx % 2 === 0 ? 'bg-[#3b2616]' : 'bg-[#e8c67c]'}`}
+              />
+            ))}
+          </div>
+
+          <div className="border-b-2 border-[#c9a66b] pb-1.5 text-center">
             <p className="text-sm sm:text-base font-semibold text-[#3b2414]">
               Welcome to the Region of {GAME_TITLE}
             </p>

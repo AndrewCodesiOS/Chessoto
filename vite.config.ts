@@ -16,7 +16,7 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon-32x32.png', 'apple-touch-icon.png'],
+        includeAssets: ['icon.svg', 'favicon-32x32.png', 'apple-touch-icon.png'],
         manifest: {
           id: base,
           name: 'Chessoto — Chess RPG',
